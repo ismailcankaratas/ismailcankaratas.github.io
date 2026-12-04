@@ -9,6 +9,16 @@ import AI from "../../assets/portfolio/ai.png";
 
 const data = [
   {
+    id: 0,
+    image: null,
+    title: "Lethiring — işe alım için sesli AI asistanı (Aday Hattı)",
+    badges: ["Sesli AI", "İşe Alım", "Kendi Ürünüm"],
+    description:
+      "Aday işverenin numarasını arıyor; asistan CV istemeden ön başvuru yapıyor, işverenin pozisyon sorularını soruyor, özeti işveren paneline düşürüyor. Kendi ürünüm, canlı.",
+    demo: "https://www.lethiring.com",
+    demoLabel: "Siteyi Gör",
+  },
+  {
     id: 1,
     image: ChristmasRaffle,
     title: "Christmas Raffle",
@@ -43,16 +53,20 @@ export default function Portfolio({ id, navKey, observerRefs }) {
       <h2>Portföy</h2>
 
       <div className="container portfolio__container">
-        {data.map(({ id, image, title, badges, description, github, demo }) => {
+        {data.map(({ id, image, title, badges, description, github, demo, demoLabel }) => {
           return (
             <article className="portfolio__item" key={id}>
               <div className="portfolio__item-image">
-                <img src={image} alt="" />
+                {image ? (
+                  <img src={image} alt="" />
+                ) : (
+                  <div className="portfolio__placeholder" aria-hidden="true" />
+                )}
               </div>
               <h3>{title}</h3>
               <div className="portfolio__item_badges">
                 {badges.map((badge) => (
-                  <span>{badge}</span>
+                  <span key={badge}>{badge}</span>
                 ))}
               </div>
               <p className="text-light">{description}</p>
@@ -63,8 +77,8 @@ export default function Portfolio({ id, navKey, observerRefs }) {
                   </a>
                 )}
                 {demo && (
-                  <a href={demo} className="btn btn-primary" target="_blank">
-                    Live Demo
+                  <a href={demo} className="btn btn-primary" target="_blank" rel="noreferrer">
+                    {demoLabel || "Live Demo"}
                   </a>
                 )}
               </div>

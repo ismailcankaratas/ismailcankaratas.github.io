@@ -17,7 +17,7 @@ export default function Footer() {
           <a href="#about">Hakkımda</a>
         </li>
         <li>
-          <a href="#experience">Deneyim</a>
+          <a href="#experience">Hizmetler</a>
         </li>
         <li>
           <a href="#portfolio">Portföy</a>

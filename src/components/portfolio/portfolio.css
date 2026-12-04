@@ -96,3 +96,8 @@
         width: var(--container-width-ms);
     }
 }
+
+.portfolio__placeholder {
+    height: 150px;
+    background: linear-gradient(135deg, var(--color-primary-variant), var(--color-primary));
+}

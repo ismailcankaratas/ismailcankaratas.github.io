@@ -30,16 +30,16 @@ export default function Contact({ id, navKey, observerRefs }) {
 
   return (
     <section id={id} ref={(el) => (observerRefs.current[navKey] = el)}>
-      <h5>İletişime Geç</h5>
-      <h2>Bana Ulaş</h2>
+      <h5>Yazın, ön görüşme ücretsiz.</h5>
+      <h2>Çözülmeye değer bir probleminiz mi var?</h2>
 
       <div className="container contact__container">
         <div className="contact__options">
           <article className="contact__option">
             <MdOutlineEmail className="icon" />
             <h4>Email</h4>
-            <h5>ismailcankaratasss@gmail.com</h5>
-            <a href="mailto:ismailcankaratasss@gmail.com" target="_blank">
+            <h5>ismail@ismailcankaratas.com.tr</h5>
+            <a href="mailto:ismail@ismailcankaratas.com.tr" target="_blank">
               Mesaj Gönder
             </a>
           </article>

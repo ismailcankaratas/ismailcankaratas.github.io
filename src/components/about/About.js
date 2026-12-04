@@ -18,33 +18,35 @@ export default function About({ id, navKey, observerRefs }) {
           <div className="about__cards">
             <article className="about__card">
               <FaAward className="about__icon" />
-              <h5>Tecrübe</h5>
-              <small>3+ Yıl </small>
+              <h5>Çalışma Biçimi</h5>
+              <small>Proje bazlı</small>
             </article>
             <article className="about__card">
               <FiUser className="about__icon" />
-              <h5>Müşteriler</h5>
-              <small>10+ Dünya Çapında</small>
+              <h5>Kapsam</h5>
+              <small>Uçtan uca</small>
             </article>
             <article className="about__card">
               <VscFolderLibrary className="about__icon" />
-              <h5>Proje</h5>
-              <small>20+ Tamamlandı </small>
+              <h5>Ön Görüşme</h5>
+              <small>Ücretsiz</small>
             </article>
           </div>
           <p>
-            3 yıllık yazılım geliştirme deneyimimle, uçtan uca web uygulamaları geliştiriyor ve Generative AI üzerinde çalışıyorum.{" "}
-            <strong>React</strong>, <strong>Node.js</strong> ve <strong>Python</strong> gibi modern teknolojilerle ölçeklenebilir,
-            kullanıcı odaklı sistemler tasarlama konusunda uzmanlaştım.
+            Bağımsız bir <strong>yazılım ve yapay zekâ danışmanıyım</strong>.
+            Web ve mobil uygulamalardan iç araçlara, entegrasyonlardan yapay
+            zekâ asistanlarına kadar şirketlerin ihtiyaç duyduğu çözümleri
+            tasarlıyor, geliştiriyor ve teslim ediyorum.
           </p>
           <p>
-            <strong>Generative AI</strong> projelerinde yer
-            alarak yapay zeka tabanlı çalışmalar yapıyorum. Frontend ve backend
-            alanlarında edindiğim deneyimler, yeni teknolojilere kolayca adapte
-            olmamı ve sürekli gelişmemi sağlıyor.
+            Ekip kurmak ya da tam zamanlı biri almak yerine, ihtiyacınız olan
+            işi <strong>proje bazlı ve sözleşmeli</strong> olarak üstleniyorum.{" "}
+            <strong>React</strong>, <strong>Node.js</strong> ve{" "}
+            <strong>Python</strong> ile çalışıyor, sesli ve yazılı yapay zekâ
+            asistanları geliştiriyorum.
           </p>
           <a href="#contact" className="btn btn-primary">
-            İletişime Geç
+            Ücretsiz ön görüşme
           </a>
         </div>
       </div>

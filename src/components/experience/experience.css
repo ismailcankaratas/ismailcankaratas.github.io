@@ -75,3 +75,7 @@
         padding: 2rem;
     }
 }
+
+.experience__content--single {
+    grid-template-columns: 1fr;
+}
