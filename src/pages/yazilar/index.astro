@@ -1,0 +1,218 @@
+---
+// Tüm yazılar: Medium RSS'inden çalışma anında (src/lib/medium.ts). En yeni yazı geniş kart, diğerleri ızgara.
+// Kartın sağ üstündeki sıra numarası (№ 06 …) yayın sırasıdır: ilk yazı № 01.
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Footer from '../../components/Footer.astro';
+import { getPosts, trDate } from '../../lib/medium';
+import { SITE } from '../../config';
+
+const { posts, source } = await getPosts();
+Astro.response.headers.set('Cache-Control', source === 'live' ? 'public, max-age=300' : 'public, max-age=60');
+const total = posts.length;
+const no = (i: number) => String(total - i).padStart(2, '0');
+const canonical = `${SITE.url}/yazilar/`;
+const graph = [
+  {
+    '@type': 'Blog',
+    '@id': `${canonical}#blog`,
+    name: `Yazılar · ${SITE.name}`,
+    url: canonical,
+    inLanguage: 'tr-TR',
+    author: { '@id': `${SITE.url}/#kisi` },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: `${SITE.url}/yazilar/${p.slug}/`,
+      datePublished: p.published,
+    })),
+  },
+];
+---
+
+<Base
+  title="Yazılar"
+  description="İsmail Can Karataş'ın yapay zekâ, LLM agent'ları, RAG ve web geliştirme üzerine yazıları."
+  canonical={canonical}
+  graph={graph}
+>
+  <PageHead
+    kicker="Yazılar"
+    title="Yazdığım notlar"
+    lead="Yapay zekâ, agent'lar, RAG ve web geliştirme üzerine yazılar. İlk olarak Medium'da yayımlandılar; burada tam metniyle okunabilir."
+  />
+
+  <main id="icerik" class="px-4 pb-24 sm:px-8">
+    <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {
+        posts.map((p, i) => (
+          <li class:list={['reveal', i === 0 && 'md:col-span-2 xl:col-span-3']} style={`--d:${Math.min(i, 4) * 70}ms`}>
+            <a href={`/yazilar/${p.slug}/`} class:list={['yz card group', i === 0 && 'yz-wide']}>
+              <span class="yz-vis">
+                {p.thumb ? (
+                  <img src={p.thumb} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                ) : (
+                  <span class="yz-fallback blue-grad" aria-hidden="true">
+                    <span class="orbit r1" />
+                    <span class="orbit r2" />
+                    <span class="orbit r3" />
+                  </span>
+                )}
+              </span>
+              <span class="yz-body">
+                <span class="flex w-full items-center justify-between gap-3">
+                  <span class="flex flex-wrap items-center gap-1.5">
+                    <span class="rounded-full bg-ground px-2.5 py-1 text-[12px] tabular-nums text-sub">
+                      <time datetime={p.date}>{trDate(p.date)}</time>
+                    </span>
+                    {p.minutes > 0 && <span class="rounded-full bg-ground px-2.5 py-1 text-[12px] tabular-nums text-sub">{p.minutes} dk okuma</span>}
+                  </span>
+                  <span class="text-[12px] font-medium tabular-nums text-mute" aria-hidden="true">№ {no(i)}</span>
+                </span>
+                <span class:list={['yz-title', i === 0 && 'yz-title-lg']}>{p.title}</span>
+                {p.excerpt && <span class="yz-excerpt">{p.excerpt}</span>}
+                <span class="yz-more" aria-hidden="true">
+                  Oku
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      source === 'static' && (
+        <p class="mt-8 text-center text-[14px] text-sub">
+          Yazıların özetleri şu an yüklenemedi. Tüm yazılar{' '}
+          <a href={SITE.medium} target="_blank" rel="me noopener" class="text-electric underline underline-offset-4">
+            Medium profilimde<span class="sr-only"> (yeni sekmede açılır)</span>
+          </a>
+          .
+        </p>
+      )
+    }
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .yz {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    transition: box-shadow 0.3s ease;
+  }
+  .yz:hover {
+    box-shadow: 0 20px 40px -24px rgba(18, 24, 88, 0.45);
+  }
+  .yz-vis {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-ground);
+  }
+  .yz-vis img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .yz:hover .yz-vis img {
+    scale: 1.03;
+  }
+  .yz-fallback {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+  }
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .r1 {
+    width: 34%;
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .r2 {
+    width: 62%;
+    aspect-ratio: 1;
+  }
+  .r3 {
+    width: 90%;
+    aspect-ratio: 1;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .yz-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 12px 12px;
+  }
+  .yz-title {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .yz-excerpt {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-sub);
+  }
+  .yz-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-electric);
+  }
+  .yz-more svg {
+    width: 16px;
+    height: 16px;
+    transition: translate 0.3s ease;
+  }
+  .yz:hover .yz-more svg {
+    translate: 3px 0;
+  }
+  @media (min-width: 768px) {
+    .yz-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .yz-wide .yz-vis {
+      aspect-ratio: auto;
+      min-height: 300px;
+    }
+    .yz-wide .yz-body {
+      justify-content: center;
+      padding: 24px 24px 20px;
+    }
+    .yz-title-lg {
+      font-size: clamp(24px, 2.6vw, 34px);
+      line-height: 1.12;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yz-vis img,
+    .yz-more svg {
+      transition: none;
+    }
+  }
+</style>

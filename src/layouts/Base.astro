@@ -11,14 +11,22 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Sosyal paylaşım: varsayılan website + /og.png. Yazı sayfaları article + kapak görseli verir. */
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Sayfaya özgü ek JSON-LD düğümleri (ör. BlogPosting). */
+  graph?: Record<string, unknown>[];
+  /** Kanonik adres (varsayılan: istek yolu). */
+  canonical?: string;
 }
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, ogType = 'website', ogImage: pageOgImage, ogImageAlt, graph = [], canonical: canonicalProp } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · Yazılım ve yapay zekâ danışmanlığı`;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const canonical = canonicalProp ?? new URL(Astro.url.pathname, SITE.url).href;
 const isHome = Astro.url.pathname === '/';
 // Kişi/hizmet verisinde kare portre; sosyal paylaşımda 1200×630 kart görseli.
 const photoUrl = new URL(SITE.photo, SITE.url).href;
-const ogImage = new URL(SITE.ogImage, SITE.url).href;
+const ogImage = pageOgImage ? new URL(pageOgImage, SITE.url).href : new URL(SITE.ogImage, SITE.url).href;
 
 // Yapılandırılmış veri. İçerik sayfadaki metinle birebir aynıdır (hizmetler: Services.astro'daki 4 kart; SSS: Faq.astro'daki 5 madde).
 const personId = `${SITE.url}/#kisi`;
@@ -82,7 +90,7 @@ const homeGraph = [
     })),
   },
 ];
-const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, ...homeGraph] : [person] };
+const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, ...homeGraph] : [person, ...graph] };
 ---
 
 <!doctype html>
@@ -103,16 +111,23 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, .
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" type="image/png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#B9C4FF" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="İsmail Can Karataş: Yazılım ve Yapay Zeka ürünleri geliştiriyorum. ismailcankaratas.com.tr" />
+    {
+      !pageOgImage && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
+    <meta property="og:image:alt" content={pageOgImage ? (ogImageAlt || fullTitle) : 'İsmail Can Karataş: Yazılım ve Yapay Zeka ürünleri geliştiriyorum. ismailcankaratas.com.tr'} />
+    <slot name="head" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -126,7 +141,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, .
         document.querySelectorAll('[data-exp-years]').forEach((el) => { el.textContent = String(y); });
       });
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <a href="#icerik" class="skip">İçeriğe geç</a>

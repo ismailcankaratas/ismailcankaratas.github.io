@@ -1,4 +1,6 @@
 ---
+// Sunucuda render edilir: Yazılar bölümü Medium'dan çalışma anında gelir (src/lib/medium.ts).
+export const prerender = false;
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Story from '../components/Story.astro';
@@ -10,6 +12,9 @@ import Experience from '../components/Experience.astro';
 import Faq from '../components/Faq.astro';
 import Posts from '../components/Posts.astro';
 import Footer from '../components/Footer.astro';
+
+// Önbellek: sunucu 25 dk + tarayıcı 5 dk → yeni yazı en geç 30 dk içinde görünür.
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 ---
 
 <Base>

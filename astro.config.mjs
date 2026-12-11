@@ -4,7 +4,8 @@ import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Sayfalar statik (prerender) üretilir; yalnız /api/iletisim sunucuda çalışır (Resend ile e-posta).
+// Sayfalar varsayılan olarak statik (prerender) üretilir. Sunucuda çalışanlar: /api/iletisim (Resend),
+// ana sayfa, /yazilar/, /yazilar/<slug>/ ve /sitemap-yazilar.xml (Medium RSS, src/lib/medium.ts).
 export default defineConfig({
   site: 'https://ismailcankaratas.com.tr',
   output: 'static',
@@ -12,7 +13,11 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/api/') }),
+    // Sabit sayfalar build'de; yazılar çalışma anında /sitemap-yazilar.xml'den (indekse customSitemaps ile girer).
+    sitemap({
+      filter: (page) => !page.includes('/404') && !page.includes('/api/'),
+      customSitemaps: ['https://ismailcankaratas.com.tr/sitemap-yazilar.xml'],
+    }),
   ],
   vite: { plugins: [tailwindcss()] },
 });

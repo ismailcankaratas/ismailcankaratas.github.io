@@ -1,11 +1,11 @@
 ---
-// Yazılar: posts.ts'teki gerçek Medium yazıları (en yeni 3). Görsel alanı soyut mavi desen.
+// Yazılar: Medium RSS'inden çalışma anında gelen en yeni 3 yazı (src/lib/medium.ts; yedek: posts.ts).
+// Kartlar sitedeki /yazilar/<slug>/ sayfasına gider. Görsel alanı soyut mavi desen.
 import Kicker from './Kicker.astro';
 import Button from './Button.astro';
-import { POSTS, trDate } from '../data/posts';
-import { SITE } from '../config';
+import { getPosts, trDate } from '../lib/medium';
 
-const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const posts = (await getPosts()).posts.slice(0, 3);
 ---
 
 <section id="yazilar" class="px-4 pb-14 sm:px-8 sm:pb-10" aria-labelledby="yazilar-baslik">
@@ -18,7 +18,7 @@ const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3
     {
       posts.map((p, i) => (
         <li class="reveal" style={`--d:${i * 90}ms`}>
-          <a href={p.url} target="_blank" rel="noopener" class="post card group flex h-full flex-col p-2.5 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,88,.45)]">
+          <a href={`/yazilar/${p.slug}/`} class="post card group flex h-full flex-col p-2.5 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,88,.45)]">
             <span class={`post-vis blue-grad v${i}`} aria-hidden="true">
               {i === 0 && (
                 <>
@@ -42,7 +42,6 @@ const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3
               </span>
               <span class="text-[17px] font-medium leading-snug tracking-[-0.03em] xl:text-[18px]">{p.title}</span>
             </span>
-            <span class="sr-only">(Medium, yeni sekmede açılır)</span>
           </a>
         </li>
       ))
@@ -50,7 +49,7 @@ const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3
   </ul>
 
   <div class="reveal mt-10 flex justify-center">
-    <Button href={SITE.medium} label="Tüm yazılar" external me />
+    <Button href="/yazilar/" label="Tüm yazılar" />
   </div>
 </section>
 

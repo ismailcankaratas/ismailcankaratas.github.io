@@ -1,0 +1,478 @@
+---
+// Yazı sayfası: tam metin Medium RSS'inden (temizlenmiş HTML). Kanonik adres bu sayfadır.
+// İmza detay: başlıktaki tarih/okuma süresi hapları + kaydırdıkça "N dk kaldı" diyen alt okuma hapı.
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import Kicker from '../../components/Kicker.astro';
+import Button from '../../components/Button.astro';
+import Footer from '../../components/Footer.astro';
+import { getPost, trDate } from '../../lib/medium';
+import { SITE } from '../../config';
+
+const slug = Astro.params.slug ?? '';
+const { post, source, posts } = await getPost(slug);
+if (!post) return new Response(null, { status: 404, statusText: 'Not Found' });
+
+const hasBody = Boolean(post.html);
+Astro.response.headers.set('Cache-Control', source === 'live' ? 'public, max-age=300' : 'public, max-age=60');
+
+const canonical = `${SITE.url}/yazilar/${post.slug}/`;
+const description = post.excerpt || post.subtitle || post.title;
+const image = post.cover ?? new URL(SITE.ogImage, SITE.url).href;
+const personId = `${SITE.url}/#kisi`;
+const graph = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${canonical}#yazi`,
+    headline: post.title.slice(0, 110),
+    description,
+    url: canonical,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    datePublished: post.published,
+    dateModified: post.updated ?? post.published,
+    image: [image],
+    inLanguage: 'tr-TR',
+    ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
+    author: { '@type': 'Person', '@id': personId, name: SITE.name, url: SITE.url },
+    publisher: { '@id': personId },
+  },
+];
+
+const idx = posts.findIndex((p) => p.slug === post.slug);
+const others = [...posts.slice(idx + 1), ...posts.slice(0, Math.max(idx, 0))].slice(0, 3);
+---
+
+<Base
+  title={post.title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  ogImage={post.cover}
+  ogImageAlt={post.coverAlt || post.title}
+  graph={graph}
+  noindex={!hasBody}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={post.published} />
+    {post.updated && <meta property="article:modified_time" content={post.updated} />}
+    <meta property="article:author" content={SITE.url} />
+    {post.tags.map((t) => <meta property="article:tag" content={t} />)}
+  </Fragment>
+
+  <header class="yazi-head">
+    <div class="mx-auto max-w-[860px] px-4 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-16">
+      <a href="/yazilar/" class="back">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg>
+        Tüm yazılar
+      </a>
+      <div class="mt-8 flex flex-wrap items-center gap-2">
+        <Kicker class="mr-1">Yazı</Kicker>
+        <span class="hap"><time datetime={post.published}>{trDate(post.date)}</time></span>
+        {post.minutes > 0 && <span class="hap">{post.minutes} dk okuma</span>}
+      </div>
+      <h1 class="mt-6 text-[34px] sm:text-[52px]">{post.title}</h1>
+      {post.subtitle && <p class="mt-5 max-w-[56ch] text-[18px] leading-relaxed text-sub sm:text-[20px]">{post.subtitle}</p>}
+    </div>
+  </header>
+
+  <main id="icerik" class="px-2 pb-20 sm:px-8">
+    <article class="card mx-auto max-w-[860px] px-5 py-8 sm:px-12 sm:py-14" data-yazi data-dk={post.minutes}>
+      {
+        hasBody ? (
+          <div class="yazi" set:html={post.html} />
+        ) : (
+          <div class="yazi">
+            <p>Yazının tam metni şu an yüklenemiyor. Medium'da okuyabilirsiniz.</p>
+          </div>
+        )
+      }
+
+      <aside class="kaynak" aria-label="Yayın bilgisi">
+        <span class="kicker-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="currentColor"><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3"></rect><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(45 8 8)"></rect><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(90 8 8)"></rect><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(135 8 8)"></rect></svg>
+        </span>
+        <p>
+          Bu yazı ilk olarak Medium'da yayımlandı.{' '}
+          <a href={post.mediumUrl} target="_blank" rel="noopener">Medium'da aç<span class="sr-only"> (yeni sekmede açılır)</span></a>
+        </p>
+      </aside>
+    </article>
+
+    {
+      others.length > 0 && (
+        <nav class="mx-auto mt-14 max-w-[860px]" aria-labelledby="diger-baslik">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="diger-baslik" class="text-[28px] sm:text-[34px]">
+              Diğer <span class="mute">yazılar</span>
+            </h2>
+            <Button href="/yazilar/" label="Tüm yazılar" size="sm" />
+          </div>
+          <ul class="mt-6 grid gap-2">
+            {others.map((o) => (
+              <li>
+                <a href={`/yazilar/${o.slug}/`} class="diger card">
+                  <span class="rounded-full bg-ground px-2.5 py-1 text-[12px] tabular-nums text-sub">
+                    <time datetime={o.date}>{trDate(o.date)}</time>
+                  </span>
+                  <span class="diger-t">{o.title}</span>
+                  <svg class="diger-ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </main>
+
+  {
+    hasBody && post.minutes > 0 && (
+      <div class="okuma" data-okuma aria-hidden="true">
+        <span class="kicker-icon">
+          <svg viewBox="0 0 16 16" fill="currentColor"><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" /><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(45 8 8)" /><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(90 8 8)" /><rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(135 8 8)" /></svg>
+        </span>
+        <span data-okuma-metin>{post.minutes} dk kaldı</span>
+        <span class="okuma-bar"><span data-okuma-bar /></span>
+      </div>
+    )
+  }
+
+  <Footer />
+</Base>
+
+<script>
+  // Okuma hapı: makale görünürken altta belirir; kalan süreyi dakika cinsinden gösterir.
+  const art = document.querySelector<HTMLElement>('[data-yazi]');
+  const pill = document.querySelector<HTMLElement>('[data-okuma]');
+  if (art && pill) {
+    const total = Number(art.dataset.dk) || 0;
+    const text = pill.querySelector<HTMLElement>('[data-okuma-metin]')!;
+    const bar = pill.querySelector<HTMLElement>('[data-okuma-bar]')!;
+    let queued = false;
+    let lastLabel = '';
+    const update = () => {
+      queued = false;
+      const r = art.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const span = Math.max(r.height - vh * 0.5, 1);
+      const p = Math.min(Math.max(-r.top / span, 0), 1);
+      const left = Math.ceil(total * (1 - p));
+      const label = left > 0 ? `${left} dk kaldı` : 'Bitti';
+      if (label !== lastLabel) text.textContent = lastLabel = label;
+      bar.style.transform = `scaleX(${p})`;
+      pill.classList.toggle('on', r.top < -40 && r.bottom > vh * 0.6);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+</script>
+
+<style>
+  .yazi-head {
+    background:
+      radial-gradient(50% 80% at 90% 0%, rgba(110, 134, 255, 0.25), rgba(110, 134, 255, 0) 70%),
+      linear-gradient(180deg, var(--color-mist) 0%, var(--color-ground) 100%);
+  }
+  .yazi-head h1 {
+    max-width: 22ch;
+    overflow-wrap: break-word;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+  }
+  .back:hover {
+    background: #fff;
+  }
+  .back svg {
+    width: 16px;
+    height: 16px;
+  }
+  .hap {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    box-shadow: 0 10px 24px -14px rgba(15, 17, 23, 0.35);
+  }
+  .kaynak {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 3.5rem;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--color-ground-2);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-sub);
+  }
+  .kaynak .kicker-icon {
+    flex: none;
+  }
+  .kaynak svg {
+    width: 12px;
+    height: 12px;
+  }
+  .kaynak a {
+    color: var(--color-electric);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+  .diger {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    transition: box-shadow 0.3s ease;
+  }
+  .diger:hover {
+    box-shadow: 0 16px 32px -24px rgba(18, 24, 88, 0.45);
+  }
+  .diger-t {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .diger-ok {
+    width: 18px;
+    height: 18px;
+    color: var(--color-electric);
+  }
+  @media (max-width: 480px) {
+    .diger {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .diger > span:first-child {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  /* Alt okuma hapı */
+  .okuma {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px 0 10px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: 0 18px 40px -18px rgba(15, 17, 23, 0.7);
+    overflow: hidden;
+    translate: -50% 140%;
+    opacity: 0;
+    transition:
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s ease;
+  }
+  :global(.js) .okuma {
+    display: inline-flex;
+  }
+  .okuma.on {
+    translate: -50% 0;
+    opacity: 1;
+  }
+  .okuma .kicker-icon {
+    width: 24px;
+    height: 24px;
+    box-shadow: none;
+  }
+  .okuma svg {
+    width: 12px;
+    height: 12px;
+  }
+  .okuma-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .okuma-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--color-electric-2);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .okuma,
+    .back,
+    .diger {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Okuma tipografisi: Medium'dan gelen temizlenmiş HTML (set:html) için; ölçü ~68ch. */
+  .yazi {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #2a2e3a;
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 640px) {
+    .yazi {
+      font-size: 18px;
+    }
+  }
+  .yazi > * {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+  .yazi > * + * {
+    margin-top: 1.15em;
+  }
+  .yazi > figure,
+  .yazi > pre {
+    max-width: none;
+  }
+  .yazi h2,
+  .yazi h3,
+  .yazi h4 {
+    color: var(--color-ink);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .yazi h2 {
+    margin-top: 2.2em;
+    font-size: 1.55em;
+  }
+  .yazi h3 {
+    margin-top: 1.9em;
+    font-size: 1.25em;
+  }
+  .yazi h4 {
+    margin-top: 1.6em;
+    font-size: 1.08em;
+    font-weight: 600;
+  }
+  .yazi > :first-child {
+    margin-top: 0;
+  }
+  .yazi strong,
+  .yazi b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .yazi a {
+    color: var(--color-electric);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .yazi a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .yazi ul,
+  .yazi ol {
+    padding-left: 1.3em;
+  }
+  .yazi ul {
+    list-style: disc;
+  }
+  .yazi ol {
+    list-style: decimal;
+  }
+  .yazi li + li {
+    margin-top: 0.4em;
+  }
+  .yazi li::marker {
+    color: var(--color-electric);
+    font-variant-numeric: tabular-nums;
+  }
+  .yazi blockquote {
+    padding: 0.2em 0 0.2em 1.1em;
+    border-left: 3px solid var(--color-electric);
+    font-size: 1.06em;
+    color: var(--color-ink);
+  }
+  .yazi figure {
+    margin-block: 2em;
+  }
+  .yazi img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 14px;
+    background: var(--color-ground);
+  }
+  .yazi figcaption {
+    margin-top: 0.75em;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-sub);
+  }
+  .yazi code {
+    padding: 0.12em 0.4em;
+    border-radius: 6px;
+    background: var(--color-ground-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    color: var(--color-ink);
+  }
+  .yazi pre {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--color-night);
+    color: #e9ecff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    tab-size: 2;
+  }
+  .yazi pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+  .yazi hr {
+    width: 48px;
+    margin-block: 2.5em;
+    border: 0;
+    border-top: 2px solid var(--color-mist);
+  }
+</style>
