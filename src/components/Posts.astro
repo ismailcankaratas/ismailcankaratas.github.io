@@ -1,6 +1,6 @@
 ---
 // Yazılar: Medium RSS'inden çalışma anında gelen en yeni 3 yazı (src/lib/medium.ts; yedek: posts.ts).
-// Kartlar sitedeki /yazilar/<slug>/ sayfasına gider. Görsel alanı soyut mavi desen.
+// Kartlar sitedeki /yazilar/<slug>/ sayfasına gider. Görsel: Medium kapağı; yoksa soyut mavi desen.
 import Kicker from './Kicker.astro';
 import Button from './Button.astro';
 import { getPosts, trDate } from '../lib/medium';
@@ -11,7 +11,7 @@ const posts = (await getPosts()).posts.slice(0, 3);
 <section id="yazilar" class="px-4 pb-14 sm:px-8 sm:pb-10" aria-labelledby="yazilar-baslik">
   <div class="reveal text-center">
     <Kicker>Yazılar</Kicker>
-    <h2 id="yazilar-baslik" class="section-title mt-4">Yazdığım<br /> <span class="mute">notlar</span></h2>
+    <h2 id="yazilar-baslik" class="section-title mt-4">Yazılarım</h2>
   </div>
 
   <ul class="mt-12 grid gap-4 sm:mt-16 md:grid-cols-3">
@@ -20,15 +20,16 @@ const posts = (await getPosts()).posts.slice(0, 3);
         <li class="reveal" style={`--d:${i * 90}ms`}>
           <a href={`/yazilar/${p.slug}/`} class="post card group flex h-full flex-col p-2.5 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,88,.45)]">
             <span class={`post-vis blue-grad v${i}`} aria-hidden="true">
-              {i === 0 && (
+              {p.thumb && <img src={p.thumb} alt="" loading="lazy" decoding="async" class="post-cover" />}
+              {!p.thumb && i === 0 && (
                 <>
                   <span class="orbit r1" />
                   <span class="orbit r2" />
                   <span class="orbit r3" />
                 </>
               )}
-              {i === 1 && <span class="dots" />}
-              {i === 2 && (
+              {!p.thumb && i === 1 && <span class="dots" />}
+              {!p.thumb && i === 2 && (
                 <>
                   <span class="bar b1" />
                   <span class="bar b2" />
@@ -54,6 +55,18 @@ const posts = (await getPosts()).posts.slice(0, 3);
 </section>
 
 <style>
+  .post-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.5s ease;
+  }
+  .post:hover .post-cover {
+    transform: scale(1.03);
+  }
   .post-vis {
     position: relative;
     display: block;
