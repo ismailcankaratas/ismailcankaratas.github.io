@@ -40,7 +40,7 @@ export const SERVICES: Service[] = [
     no: '04',
     title: 'Web uygulamaları ve yönetim panelleri',
     short: 'Web uygulamaları',
-    gain: 'Next.js, React ve Node.js ile panel, portal ya da SaaS ürünü. Canlıya alınmış, dokümante edilmiş, ekibinize devredilebilir.',
+    gain: 'Next.js, React ve Node.js ile panel, portal ya da SaaS ürünü. Kullanıma açılmış, dokümante edilmiş, ekibinize devredilebilir.',
     outputs: ['Yönetim paneli', 'Müşteri portalı', 'SaaS ürünü'],
     live: { label: 'Ürünün tamamı', href: '#urunler' },
   },
@@ -61,7 +61,7 @@ export interface Mode {
 }
 
 export const MODES: Mode[] = [
-  { key: 'uctan-uca', title: 'Uçtan uca proje', when: 'Ortada çalışan bir sistem yoksa: ihtiyaç analizinden canlıya kadar sıfırdan kuruyorum.' },
+  { key: 'uctan-uca', title: 'Uçtan uca proje', when: 'Ortada çalışan bir sistem yoksa: ihtiyaç analizinden kullanıma açılana kadar sıfırdan kuruyorum.' },
   { key: 'katilim', title: 'Mevcut projeye katılım', when: 'Proje sürüyor ama kapasite ya da uzmanlık eksikse.' },
   { key: 'kisa', title: 'Kısa ve tek seferlik iş', when: 'İş net ve sınırlıysa: bir entegrasyon, bir asistan, bir ekran.' },
   { key: 'egitim', title: 'Danışmanlık ve eğitim', when: 'Bir karar öncesinde teknik görüş gerekiyorsa.' },

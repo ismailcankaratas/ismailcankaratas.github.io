@@ -20,7 +20,7 @@ import { PRODUCTS } from '../data/products';
             <span class="pointer-events-none absolute right-4 top-1 select-none text-[88px] font-medium leading-none tracking-[-0.06em] text-electric/[0.14] sm:right-6 sm:text-[120px]" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <p class="flex flex-wrap items-center gap-2 text-[14px] text-sub">{p.status === 'Canlı' && <span class="rounded-full bg-phos px-2.5 py-0.5 text-[12px] font-semibold text-ink">Canlıda</span>}{p.category}</p>
+            <p class="flex flex-wrap items-center gap-2 text-[14px] text-sub">{p.status === 'Canlı' && <span class="rounded-full bg-phos px-2.5 py-0.5 text-[12px] font-semibold text-ink">Kullanımda</span>}{p.category}</p>
             <h3 id={`proje-${p.id}`} class="mt-2 text-[40px] sm:text-[52px]">
               {p.name}
             </h3>

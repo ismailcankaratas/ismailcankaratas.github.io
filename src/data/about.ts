@@ -16,7 +16,7 @@ export const EXPERIENCE: Exp[] = [
     org: 'Yerinde Teknoloji',
     mark: 'YT',
     role: 'Full Stack & AI Developer → Forward Deployed Software Engineer',
-    text: 'Müşteri süreçlerini yerinde analiz edip entegrasyon ve yapay zekâ çözümlerini tasarımdan canlıya taşıdım. OpenAI, Qdrant ve RAG ile bilgi asistanı, yazılı ve sesli destek veren bir asistan, sayfa açan ve e-posta gönderen AI agent’lar geliştirdim.',
+    text: 'Müşteri süreçlerini yerinde analiz edip entegrasyon ve yapay zekâ çözümlerini tasarımdan kullanıma kadar taşıdım. OpenAI, Qdrant ve RAG ile bilgi asistanı, yazılı ve sesli destek veren bir asistan, sayfa açan ve e-posta gönderen AI agent’lar geliştirdim.',
   },
   {
     when: 'Ağu 2024 – Oca 2025',

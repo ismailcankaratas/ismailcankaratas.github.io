@@ -21,19 +21,19 @@ export const STORY: StoryBlock[] = [
   },
   {
     type: 'p',
-    text: 'Bir işi ihtiyaç analiziyle başlatıp mimariye, oradan ==canlı ortama== kadar götürüyorum. Frontend, backend, API tasarımı, veritabanı ve entegrasyonlar bu yolun parçası.',
+    text: 'Bir işi ihtiyaç analiziyle başlatıp mimariye, oradan ==kullanıma açılana== kadar götürüyorum. Frontend, backend, API tasarımı, veritabanı ve entegrasyonlar bu yolun parçası.',
   },
   { type: 'photos' },
   { type: 'heading', text: 'Ne yapıyorum' },
   {
     type: 'p',
-    text: 'Kendi ürünüm Lethiring de böyle çıktı: CV okuyan, adayla telefonda ==Türkçe konuşan== bir işe alım platformu. Bugün canlıda.',
+    text: 'Kendi ürünüm Lethiring de böyle çıktı: CV okuyan, adayla telefonda ==Türkçe konuşan== bir işe alım platformu. Bugün kullanımda.',
   },
   {
     type: 'p',
     text: 'Şirketler için de aynı işi yapıyorum: yapay zekâ asistanları, sesli asistanlar, süreç otomasyonu ve web uygulamaları. Sıfırdan bir proje, süren bir projeye katılım ya da küçük, tek seferlik bir iş olabilir.',
   },
-  { type: 'p', text: 'Fikir kâğıtta kalmasın, ((canlıya)) çıksın.' },
+  { type: 'p', text: 'Fikir kâğıtta kalmasın, ((kullanılsın)).' },
   { type: 'sign', text: '— İsmail' },
 ];
 
