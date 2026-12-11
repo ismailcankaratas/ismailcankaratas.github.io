@@ -39,7 +39,7 @@ import { PRODUCTS } from '../data/products';
                 alt={p.image.alt}
                 widths={[640, 960, 1400]}
                 sizes="(max-width: 1024px) 100vw, 700px"
-                class="shot-img"
+                class:list={['shot-img', p.image.fit === 'contain' && 'shot-img-contained']}
               />
             )}
           </div>
@@ -99,8 +99,19 @@ import { PRODUCTS } from '../data/products';
       width: 150%;
     }
   }
+  .shot :global(.shot-img-contained) {
+    top: 50%;
+    left: 50%;
+    width: 86%;
+    max-height: 86%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+  article:hover .shot :global(.shot-img-contained) {
+    transform: translate(-50%, -50%);
+  }
   @media (prefers-reduced-motion: reduce) {
-    article:hover .shot :global(.shot-img) {
+    article:hover .shot :global(.shot-img:not(.shot-img-contained)) {
       transform: none;
     }
   }

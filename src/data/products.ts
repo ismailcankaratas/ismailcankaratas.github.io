@@ -1,7 +1,8 @@
-// Ürünler: bağımsız SaaS markaları. Bu sitede yalnız listelenir.
+// Ürünler: bağımsız ürünler ve açık kaynak araçlar. Bu sitede yalnız listelenir.
 // Projeler bölümü bu listeden beslenir: yeni proje = diziye yeni bir nesne (numara sıradan gelir).
 import type { ImageMetadata } from 'astro';
 import lethiringShot from '../assets/lethiring.png';
+import seogeoCard from '../assets/seogeo.png';
 
 export interface Product {
   id: string;
@@ -11,7 +12,7 @@ export interface Product {
   /** Projeler kartındaki kısa açıklama. */
   summary: string;
   /** Projeler kartındaki ekran görüntüsü. */
-  image?: { src: ImageMetadata; alt: string };
+  image?: { src: ImageMetadata; alt: string; fit?: 'contain' };
   /** Görseldeki 1–3 numaralı notlarla birebir eşleşir. */
   notes: { t: string; d: string }[];
   status: string;
@@ -35,5 +36,26 @@ export const PRODUCTS: Product[] = [
     ],
     status: 'Canlı',
     url: 'https://www.lethiring.com',
+  },
+  {
+    id: 'seogeo',
+    name: 'seogeo',
+    category: 'SEO + GEO analizi · Açık kaynak',
+    definition:
+      'Web sitelerinin arama motorları ve yapay zekâ tarayıcıları için teknik durumunu inceleyen açık kaynak analiz aracı.',
+    summary:
+      'Bir sayfanın ham HTML’i ile tarayıcıda görünen hâlini karşılaştırır. Yapay zekâ botlarının erişimini kontrol eder, SEO ve GEO bulgularını tek raporda toplar.',
+    image: {
+      src: seogeoCard,
+      alt: 'seogeo: Yapay zekâ sitenizde ne görüyor?',
+      fit: 'contain',
+    },
+    notes: [
+      { t: 'İçerik karşılaştırması', d: 'JavaScript çalışmadan erişilebilen içerik, tarayıcı görünümüyle yan yana.' },
+      { t: 'Bot erişimi', d: 'Yapay zekâ tarayıcıları için erişim kuralları kontrol edilir.' },
+      { t: 'SEO ve GEO raporu', d: 'Teknik bulgular ve iyileştirme önerileri tek bağlantıda.' },
+    ],
+    status: 'Canlı',
+    url: 'https://seogeo.ismailcankaratas.com.tr/',
   },
 ];
