@@ -3,7 +3,7 @@ import '@fontsource-variable/geist';
 import '@fontsource/caveat/600.css';
 import Sidebar from '../components/Sidebar.astro';
 import '../styles/global.css';
-import { SITE } from '../config';
+import { SITE, CAREER_START } from '../config';
 import { SERVICES, FAQ } from '../data/services';
 
 interface Props {
@@ -111,6 +111,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, .
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline define:vars={{ careerStart: CAREER_START }}>
+      document.addEventListener('DOMContentLoaded', () => {
+        const s = new Date(careerStart), n = new Date();
+        let y = n.getFullYear() - s.getFullYear();
+        if (n.getMonth() < s.getMonth() || (n.getMonth() === s.getMonth() && n.getDate() < s.getDate())) y--;
+        document.querySelectorAll('[data-exp-years]').forEach((el) => { el.textContent = String(y); });
+      });
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

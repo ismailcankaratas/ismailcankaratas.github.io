@@ -5,7 +5,8 @@ import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { EXPERIENCE } from '../data/about';
 import { PRODUCTS } from '../data/products';
-import { CTA, SITE } from '../config';
+import { CTA, SITE, experienceYears } from '../config';
+const EXP = experienceYears();
 
 const live = PRODUCTS[0];
 const skills = ['TypeScript', 'Python', 'RAG', 'Next.js', 'MCP'];
@@ -38,7 +39,7 @@ const ring = ['#3F5BFF', '#121858', '#6E86FF', '#0F1117'];
           <p class="text-[14px] text-sub">Sektörde</p>
           <p class="mt-1 text-[20px] font-medium tracking-[-0.03em]">2021’den beri</p>
         </div>
-        <p class="text-[52px] font-medium leading-none tracking-[-0.05em] text-electric">5 yıl</p>
+        <p class="text-[52px] font-medium leading-none tracking-[-0.05em] text-electric"><span data-exp-years>{EXP}</span> yıl</p>
       </div>
 
       <a href={live.url} target="_blank" rel="noopener" class="card reveal group flex items-end justify-between gap-4 p-6 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,88,.45)]" style="--d:120ms">

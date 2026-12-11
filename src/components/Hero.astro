@@ -1,4 +1,6 @@
 ---
+import { experienceYears } from '../config';
+const EXP = experienceYears();
 // Hero: dev filigran kelime, mavi kemer + portre, uçan haplar, iki tonlu başlık, istatistik kartları.
 // Düzen container query ile kendi genişliğine göre değişir (yan menü genişliği düşer).
 import { Image } from 'astro:assets';
@@ -21,7 +23,7 @@ const TAGS = [
 <div id="top" class="hero-bg relative">
   <section class="hero-cq relative px-4 pb-8 pt-4 sm:px-8 sm:pb-12 sm:pt-6" aria-labelledby="hero-baslik">
     <!-- Filigran: SVG textLength ile her genişlikte kenardan kenara uzanır. -->
-    <svg class="watermark" viewBox="0 0 1000 152" aria-hidden="true" focusable="false">
+    <svg class="watermark" viewBox="0 0 1000 214" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="wm-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"></stop>
@@ -29,7 +31,7 @@ const TAGS = [
           <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
         </linearGradient>
       </defs>
-      <text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#wm-fade)">SOFTWARE DEVELOPER</text>
+      <text x="0" y="204" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#wm-fade)">KARATAŞ</text>
     </svg>
 
     <div class="stage">
@@ -55,7 +57,7 @@ const TAGS = [
       <div class="hero-stats reveal" style="--d:120ms">
         <div class="stat-back" aria-hidden="true">
           <span class="text-[13px] text-sub">Deneyim</span>
-          <span class="text-[15px] font-medium tracking-[-0.02em]">5 yıl</span>
+          <span class="text-[15px] font-medium tracking-[-0.02em]"><span data-exp-years>{EXP}</span> yıl</span>
         </div>
         <a href={live.url} target="_blank" rel="noopener" class="stat-front group">
           <span class="flex items-center justify-between text-[13px] text-sub">
@@ -68,7 +70,7 @@ const TAGS = [
               <Icon name="external" size={16} />
             </span>
           </span>
-          <span class="sr-only">(yeni sekmede açılır). Deneyim: 5 yıl.</span>
+          <span class="sr-only">(yeni sekmede açılır). Deneyim: <span data-exp-years>{EXP}</span> yıl.</span>
         </a>
       </div>
     </div>
@@ -89,20 +91,20 @@ const TAGS = [
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 18px;
+    margin-top: -6px;
     overflow: visible;
   }
   .watermark text {
     font-family: var(--font-sans);
-    font-size: 150px;
+    font-size: 268px;
     font-weight: 600;
-    letter-spacing: -6px;
+    letter-spacing: -10px;
   }
 
   .stage {
     position: relative;
     height: 540px;
-    margin-top: -64px;
+    margin-top: -128px;
   }
   .arch-blue,
   .arch-photo {
@@ -252,10 +254,10 @@ const TAGS = [
   }
   @container (max-width: 600px) {
     .watermark {
-      margin-top: 22px;
+      margin-top: 2px;
     }
     .stage {
-      margin-top: -20px;
+      margin-top: -52px;
       padding-top: 360px;
     }
     .arch-blue {

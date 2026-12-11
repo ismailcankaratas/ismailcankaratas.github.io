@@ -18,6 +18,16 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/ismailcankaratas/',
 } as const;
 
+// Deneyim yılı: kod yazmaya başladığım tarihten (Eylül 2021) itibaren dolan tam yıl.
+// Build'de hesaplanır; Base.astro'daki küçük betik sayfa açılınca [data-exp-years] alanlarını günceller.
+export const CAREER_START = '2021-09-01';
+export function experienceYears(now: Date = new Date()): number {
+  const start = new Date(CAREER_START);
+  let y = now.getFullYear() - start.getFullYear();
+  if (now.getMonth() < start.getMonth() || (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())) y--;
+  return y;
+}
+
 // Tek sayfa: bağlantılar ana sayfadaki bölümlere gider. Ana sayfadayken "/#x" → "#x" (localHref).
 export const NAV = [
   { href: '/#top', label: 'Ana sayfa' },
