@@ -11,7 +11,7 @@ export const SITE = {
   city: 'İstanbul',
   country: 'TR',
   locale: 'tr_TR',
-  ogImage: '/og-default.png',
+  ogImage: '/og.png',
   photo: '/ismail.jpg',
   github: 'https://github.com/ismailcankaratas',
   medium: 'https://medium.com/@ismailcankaratas',
