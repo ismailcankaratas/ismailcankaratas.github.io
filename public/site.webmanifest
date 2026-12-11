@@ -1,0 +1,13 @@
+{
+  "name": "İsmail Can Karataş",
+  "short_name": "İsmail Can",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#3F5BFF",
+  "background_color": "#E3E8FF",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon-32.png", "sizes": "32x32", "type": "image/png" }
+  ]
+}

@@ -7,16 +7,17 @@ interface Props {
   size?: 'md' | 'sm';
   block?: boolean;
   external?: boolean;
+  me?: boolean;
   class?: string;
 }
-const { href, label, variant = 'dark', size = 'md', block = false, external = false, class: cls } = Astro.props;
+const { href, label, variant = 'dark', size = 'md', block = false, external = false, me = false, class: cls } = Astro.props;
 ---
 
 <a
   href={href}
   class:list={['btn', variant === 'light' && 'btn-light', size === 'sm' && 'btn-sm', block && 'btn-block', cls]}
   target={external ? '_blank' : undefined}
-  rel={external ? 'noopener' : undefined}
+  rel={external ? (me ? 'me noopener' : 'noopener') : undefined}
 >
   <span class="btn-label">{label}{external && <span class="sr-only"> (yeni sekmede açılır)</span>}</span>
   <span class="btn-arrow" aria-hidden="true">

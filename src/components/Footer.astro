@@ -75,7 +75,7 @@ const socials = [
             <a
               href={s.href}
               target={s.href.startsWith('http') ? '_blank' : undefined}
-              rel={s.href.startsWith('http') ? 'noopener' : undefined}
+              rel={s.href.startsWith('http') ? 'me noopener' : undefined}
               aria-label={s.href.startsWith('http') ? `${s.label} (yeni sekmede açılır)` : `${s.label}: ${SITE.email}`}
               class="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform duration-300 hover:-translate-y-0.5"
             >

@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/geist';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '@fontsource/caveat/600.css';
 import Sidebar from '../components/Sidebar.astro';
 import '../styles/global.css';
@@ -93,9 +94,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, .
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="author" content="İsmail Can Karataş" />
+    <link rel="alternate" hreflang="tr" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#B9C4FF" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={SITE.locale} />

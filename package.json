@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "start": "HOST=${HOST:-0.0.0.0} node ./dist/server/entry.mjs"
+    "start": "HOST=${HOST:-0.0.0.0} node ./server.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^10.1.4",

@@ -4,7 +4,7 @@
     "buildCommand": "pnpm build"
   },
   "deploy": {
-    "startCommand": "HOST=0.0.0.0 node ./dist/server/entry.mjs",
+    "startCommand": "HOST=0.0.0.0 node ./server.mjs",
     "healthcheckPath": "/",
     "healthcheckTimeout": 60,
     "restartPolicyType": "ON_FAILURE",
