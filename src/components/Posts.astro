@@ -36,11 +36,11 @@ const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3
                 </>
               )}
             </span>
-            <span class="flex flex-1 items-start justify-between gap-4 px-3 pb-3 pt-5">
-              <span class="text-[18px] font-medium leading-snug tracking-[-0.03em]">{p.title}</span>
-              <span class="mt-0.5 shrink-0 rounded-full bg-ground px-2.5 py-1 text-[12px] tabular-nums text-sub">
+            <span class="flex flex-1 flex-col items-start gap-3 px-3 pb-3 pt-5">
+              <span class="rounded-full bg-ground px-2.5 py-1 text-[12px] tabular-nums text-sub">
                 <time datetime={p.date}>{trDate(p.date)}</time>
               </span>
+              <span class="text-[17px] font-medium leading-snug tracking-[-0.03em] xl:text-[18px]">{p.title}</span>
             </span>
             <span class="sr-only">(Medium, yeni sekmede açılır)</span>
           </a>

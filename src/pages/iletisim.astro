@@ -22,7 +22,7 @@ const promises = [COMMITMENTS[0], COMMITMENTS[1], COMMITMENTS[2]];
       <aside class="card relative flex flex-col overflow-hidden p-7 sm:p-9 lg:col-span-4">
         <span class="side-glow" aria-hidden="true"></span>
         <p class="relative text-[14px] text-sub">E-posta</p>
-        <a href={`mailto:${SITE.email}`} class="relative mt-1 break-all text-[19px] font-medium tracking-[-0.02em] underline-offset-4 hover:underline">{SITE.email}</a>
+        <a href={`mailto:${SITE.email}`} class="relative mt-1 text-[18px] font-medium tracking-[-0.02em] underline-offset-4 hover:underline sm:text-[19px]">{SITE.email.split('@')[0]}@<wbr />{SITE.email.split('@')[1]}</a>
         <ul class="relative mt-10 space-y-5">
           {
             promises.map((c) => (
