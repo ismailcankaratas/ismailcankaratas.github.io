@@ -1,0 +1,136 @@
+---
+// SSS: solda mavi parıltılı kart, sağda akordeon (ilki açık). JS yoksa tüm cevaplar açık görünür.
+import Kicker from './Kicker.astro';
+import Button from './Button.astro';
+import { FAQ } from '../data/services';
+import { CTA } from '../config';
+
+const items = FAQ.slice(0, 5);
+---
+
+<section id="sss" class="px-4 pb-24 pt-10 sm:px-8 sm:pb-32 sm:pt-12" aria-labelledby="sss-baslik">
+  <div class="grid gap-4 lg:grid-cols-12">
+    <div class="faq-card card reveal relative flex flex-col overflow-hidden p-7 sm:p-9 lg:col-span-5">
+      <span class="faq-glow" aria-hidden="true"></span>
+      <Kicker>Sık sorulanlar</Kicker>
+      <h2 id="sss-baslik" class="mt-5 text-[34px] sm:text-[42px]">Birlikte çalışmak hakkında <span class="mute">sorunuz mu var?</span></h2>
+      <div class="mt-10 lg:mt-auto lg:pt-16">
+        <Button href={CTA.href} label={CTA.label} />
+      </div>
+    </div>
+
+    <div class="space-y-3 lg:col-span-7" data-acc>
+      {
+        items.map((f, i) => (
+          <div class="acc card reveal" data-open={i === 0 ? 'true' : 'false'} style={`--d:${i * 60}ms`}>
+            <h3 class="text-[17px] tracking-[-0.02em] sm:text-[18px]">
+              <button
+                type="button"
+                id={`sss-s-${i}`}
+                class="flex w-full items-center justify-between gap-5 rounded-[20px] px-6 py-5 text-left font-medium leading-snug"
+                aria-expanded={i === 0 ? 'true' : 'false'}
+                aria-controls={`sss-c-${i}`}
+              >
+                <span>{f.q}</span>
+                <span class="acc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M4 10h12" />
+                    <path class="acc-v" d="M10 4v12" />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id={`sss-c-${i}`} role="region" aria-labelledby={`sss-s-${i}`} class="acc-panel">
+              <div class="acc-inner">
+                <p class="max-w-[62ch] px-6 pb-6 text-[15px] leading-relaxed text-sub">{f.a}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-glow {
+    position: absolute;
+    right: -30%;
+    bottom: -40%;
+    width: 110%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(63, 91, 255, 0.55) 0%, rgba(110, 134, 255, 0.25) 35%, rgba(110, 134, 255, 0) 68%);
+    pointer-events: none;
+  }
+  .faq-card > :not(.faq-glow) {
+    position: relative;
+  }
+  .acc-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .acc-v {
+    transform-origin: center;
+    transition: transform 0.3s ease;
+  }
+  .acc[data-open='true'] .acc-icon {
+    background: var(--color-electric);
+    color: #fff;
+  }
+  .acc[data-open='true'] .acc-v {
+    transform: scaleY(0);
+  }
+  .acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0.35s;
+  }
+  .acc[data-open='true'] .acc-panel,
+  :global(html:not(.js)) .acc-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s;
+  }
+  .acc-inner {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acc-panel,
+    .acc-v {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-acc]').forEach((list) => {
+    const items = Array.from(list.querySelectorAll<HTMLElement>('.acc'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('button[aria-expanded]')!;
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        items.forEach((other) => {
+          const b = other.querySelector<HTMLButtonElement>('button[aria-expanded]')!;
+          const on = other === item ? open : false;
+          other.dataset.open = String(on);
+          b.setAttribute('aria-expanded', String(on));
+        });
+      });
+    });
+  });
+</script>

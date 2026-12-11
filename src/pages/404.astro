@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Kicker from '../components/Kicker.astro';
+import Button from '../components/Button.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Sayfa bulunamadı (404)" description="Aradığınız sayfa bulunamadı. Ana sayfadan hizmetlere, projelere ve iletişim formuna ulaşabilirsiniz." noindex>
+  <div class="nf">
+    <main id="icerik" class="relative px-4 pb-24 pt-14 text-center sm:px-8">
+      <svg class="mx-auto block w-full max-w-[900px]" viewBox="0 0 1000 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="nf-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.95"></stop>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <text x="500" y="270" text-anchor="middle" fill="url(#nf-fade)" style="font-size:330px;font-weight:600;letter-spacing:-14px">404</text>
+      </svg>
+      <div class="mt-2 sm:-mt-4">
+        <Kicker>Sayfa bulunamadı</Kicker>
+        <h1 class="mx-auto mt-4 max-w-[16ch] text-[36px] sm:text-[52px]">Aradığınız sayfa burada değil.</h1>
+        <p class="mx-auto mt-4 max-w-[48ch] text-sub">Adres değişmiş ya da yanlış yazılmış olabilir. Ana sayfadan hizmetlere ve projelere ulaşabilirsiniz.</p>
+        <div class="mt-8 flex justify-center">
+          <Button href="/" label="Ana sayfaya dön" />
+        </div>
+      </div>
+    </main>
+  </div>
+  <Footer />
+</Base>
+
+<style>
+  .nf {
+    background:
+      radial-gradient(50% 50% at 50% 55%, rgba(110, 134, 255, 0.28), rgba(110, 134, 255, 0) 70%),
+      linear-gradient(180deg, var(--color-mist) 0%, var(--color-ground) 100%);
+  }
+</style>

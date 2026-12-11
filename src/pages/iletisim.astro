@@ -1,0 +1,266 @@
+---
+// İletişim: POST /api/iletisim (Resend). Ön doldurma: ?konu=01…05|belirsiz|ilan · ?sekil=uctan-uca|katilim|kisa|egitim · ?link=…
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config';
+import { TOPICS, MODES, COMMITMENTS } from '../data/services';
+
+const field =
+  'mt-2 block w-full rounded-[14px] border border-ink/10 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-sub/70 transition-colors hover:border-ink/25 focus:border-electric focus:outline-none focus-visible:outline-2 focus-visible:outline-electric aria-[invalid=true]:border-[#d92d20]';
+const select = `${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22><path d=%22M2 4l4 4 4-4%22 stroke=%22%235B6070%22 stroke-width=%221.5%22 fill=%22none%22/></svg>')] bg-[length:12px] bg-[right_16px_center] bg-no-repeat pr-10`;
+const label = 'text-[15px] font-medium text-ink';
+const err = 'mt-1.5 hidden text-[14px] text-[#b42318]';
+const promises = [COMMITMENTS[0], COMMITMENTS[1], COMMITMENTS[2]];
+---
+
+<Base title="İletişim ve proje görüşmesi" description="Yapay zekâ asistanı, sesli asistan, otomasyon ya da web uygulaması projenizi yazın. 1 iş günü içinde dönerim, teklif en geç 5 iş gününde.">
+  <PageHead kicker="İletişim" title="Projenizi konuşalım" lead="Ne çözmek istediğinizi birkaç cümleyle yazın; 1 iş günü içinde dönerim. Formu kullanmak istemezseniz doğrudan e-posta da gönderebilirsiniz." />
+
+  <main id="icerik" class="px-4 pb-24 sm:px-8">
+    <div class="grid gap-4 lg:grid-cols-12">
+      <aside class="card relative flex flex-col overflow-hidden p-7 sm:p-9 lg:col-span-4">
+        <span class="side-glow" aria-hidden="true"></span>
+        <p class="relative text-[14px] text-sub">E-posta</p>
+        <a href={`mailto:${SITE.email}`} class="relative mt-1 break-all text-[19px] font-medium tracking-[-0.02em] underline-offset-4 hover:underline">{SITE.email}</a>
+        <ul class="relative mt-10 space-y-5">
+          {
+            promises.map((c) => (
+              <li class="flex gap-3">
+                <span class="mt-[8px] size-2 shrink-0 rounded-full bg-electric" aria-hidden="true" />
+                <span>
+                  <span class="block text-[15px] font-medium">{c.t}</span>
+                  <span class="mt-1 block text-[14px] leading-relaxed text-sub">{c.d}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+
+      <div class="card p-6 sm:p-9 lg:col-span-8">
+        <form novalidate data-contact-form action="/api/iletisim" method="post" data-email={SITE.email}>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="ad" class={label}>Ad soyad<span class="sr-only"> (zorunlu)</span></label>
+              <input id="ad" name="ad" type="text" autocomplete="name" required maxlength="120" class={field} aria-describedby="ad-hata" />
+              <p id="ad-hata" class={err} data-error-for="ad">Adınızı yazın.</p>
+            </div>
+            <div>
+              <label for="sirket" class={label}>Şirket<span class="sr-only"> (zorunlu)</span></label>
+              <input id="sirket" name="sirket" type="text" autocomplete="organization" required maxlength="160" class={field} aria-describedby="sirket-hata" />
+              <p id="sirket-hata" class={err} data-error-for="sirket">Şirket adını yazın.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="eposta" class={label}>E-posta<span class="sr-only"> (zorunlu)</span></label>
+              <input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="254" class={field} aria-describedby="eposta-hata" />
+              <p id="eposta-hata" class={err} data-error-for="eposta">Geçerli bir e-posta adresi yazın.</p>
+            </div>
+            <div>
+              <label for="konu" class={label}>Konu</label>
+              <select id="konu" name="konu" class={select}>
+                {TOPICS.map((t) => <option value={t.value} selected={t.value === 'belirsiz'}>{t.label}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="sekil" class={label}>Çalışma şekli <span class="font-normal text-sub">(isteğe bağlı)</span></label>
+              <select id="sekil" name="sekil" class={select}>
+                <option value="">Belirtilmedi</option>
+                {MODES.map((m) => <option value={m.key}>{m.title}</option>)}
+              </select>
+            </div>
+            <div class="sm:col-span-2" data-link-row hidden>
+              <label for="link" class={label}>İlan linki <span class="font-normal text-sub">(isteğe bağlı)</span></label>
+              <input id="link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://" class={field} aria-describedby="link-hata" />
+              <p id="link-hata" class={err} data-error-for="link">Linki tam adresiyle yapıştırın (https:// ile).</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="mesaj" class={label}>Mesaj<span class="sr-only"> (zorunlu)</span></label>
+              <textarea
+                id="mesaj"
+                name="mesaj"
+                rows="6"
+                required
+                maxlength="5000"
+                class={field}
+                aria-describedby="mesaj-ipucu mesaj-hata"
+                placeholder="Ne çözmek istiyorsunuz, hangi sistemler işin içinde, bir zaman hedefi var mı?"></textarea>
+              <p id="mesaj-ipucu" class="mt-1.5 text-[14px] text-sub">Henüz net değilse birkaç cümle yeterli.</p>
+              <p id="mesaj-hata" class={err} data-error-for="mesaj">Kısa bir mesaj yazın.</p>
+            </div>
+
+            <!-- Bal tuzağı: insanlar görmez; dolu gelirse sunucu sessizce yok sayar. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Web sitesi</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex items-start gap-3">
+                <input id="kvkk" name="kvkk" type="checkbox" value="evet" required class="mt-1 size-[18px] shrink-0 accent-[#3F5BFF]" aria-describedby="kvkk-hata" />
+                <label for="kvkk" class="text-[14px] leading-relaxed text-ink/80">
+                  <a href="/kvkk/" class="text-electric underline underline-offset-2" target="_blank" rel="noopener">KVKK aydınlatma metnini<span class="sr-only"> (yeni sekmede açılır)</span></a>
+                  okudum; bilgilerimin talebime dönüş için işlenmesine ve e-posta altyapısı sağlayıcısı aracılığıyla yurt dışına aktarılmasına açık rıza veriyorum.
+                </label>
+              </div>
+              <p id="kvkk-hata" class={err} data-error-for="kvkk">Devam etmek için onay kutusunu işaretleyin.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-4 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-[14px] text-sub">Tüm alanlar, aksi belirtilmedikçe zorunludur.</p>
+            <button type="submit" class="btn" data-submit>
+              <span class="btn-label" data-submit-label>Mesajı gönder</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg>
+              </span>
+            </button>
+          </div>
+          <div class="mt-5 rounded-[14px] text-[15px] leading-relaxed empty:hidden" role="status" aria-live="polite" data-form-status></div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .side-glow {
+    position: absolute;
+    right: -40%;
+    bottom: -45%;
+    width: 120%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(63, 91, 255, 0.45) 0%, rgba(110, 134, 255, 0.18) 38%, rgba(110, 134, 255, 0) 68%);
+    pointer-events: none;
+  }
+  [data-submit]:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  [data-form-status][data-state] {
+    padding: 14px 16px;
+  }
+  [data-form-status][data-state='ok'] {
+    background: #e8ecff;
+    color: var(--color-ink);
+  }
+  [data-form-status][data-state='error'] {
+    background: #fdecea;
+    color: #7a1a12;
+  }
+</style>
+
+<script>
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const params = new URLSearchParams(window.location.search);
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const linkRow = form.querySelector<HTMLElement>('[data-link-row]')!;
+    const email = form.dataset.email!;
+    const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | null;
+    const val = (name: string) => el(name)?.value.trim() ?? '';
+
+    const setError = (name: string, show: boolean) => {
+      el(name)?.setAttribute('aria-invalid', String(show));
+      form.querySelector(`[data-error-for="${name}"]`)?.classList.toggle('hidden', !show);
+    };
+
+    const konu = el('konu') as unknown as HTMLSelectElement;
+    const sekil = el('sekil') as unknown as HTMLSelectElement;
+    const syncLink = () => (linkRow.hidden = konu.value !== 'ilan' && !val('link'));
+
+    // Ön doldurma
+    const k = params.get('konu');
+    if (k && Array.from(konu.options).some((o) => o.value === k)) konu.value = k;
+    const s = params.get('sekil');
+    if (s && Array.from(sekil.options).some((o) => o.value === s)) sekil.value = s;
+    const l = params.get('link');
+    if (l && el('link')) el('link')!.value = l;
+    syncLink();
+    konu.addEventListener('change', syncLink);
+
+    ['ad', 'sirket', 'eposta', 'mesaj', 'link'].forEach((n) => el(n)?.addEventListener('input', () => setError(n, false)));
+    el('kvkk')?.addEventListener('change', () => setError('kvkk', false));
+
+    const showStatus = (state: 'ok' | 'error' | 'info', parts: (string | Node)[]) => {
+      if (state === 'info') delete status.dataset.state;
+      else status.dataset.state = state;
+      status.replaceChildren(...parts);
+    };
+    const mailLink = () =>
+      Object.assign(document.createElement('a'), { href: `mailto:${email}`, textContent: email, className: 'font-medium underline underline-offset-2' });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const link = val('link');
+      const linkOk = (() => {
+        if (!link) return true;
+        try {
+          const u = new URL(link);
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch {
+          return false;
+        }
+      })();
+      const errors: Record<string, boolean> = {
+        ad: !val('ad'),
+        sirket: !val('sirket'),
+        eposta: !EMAIL_RE.test(val('eposta')),
+        link: !linkOk,
+        mesaj: !val('mesaj'),
+        kvkk: !el('kvkk')?.checked,
+      };
+      Object.entries(errors).forEach(([key, v]) => setError(key, v));
+      const first = Object.keys(errors).find((key) => errors[key]);
+      if (first) {
+        el(first)?.focus();
+        showStatus('error', ['Lütfen işaretli alanları tamamlayın.']);
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      submit.disabled = true;
+      const labelText = submitLabel.textContent;
+      submitLabel.textContent = 'Gönderiliyor…';
+      showStatus('info', ['Mesajınız gönderiliyor…']);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+          if (json.field) {
+            setError(json.field, true);
+            el(json.field)?.focus();
+          }
+          throw new Error(json.error || 'Mesaj gönderilemedi.');
+        }
+        form.reset();
+        syncLink();
+        showStatus('ok', [
+          Object.assign(document.createElement('strong'), { className: 'font-semibold', textContent: 'Teşekkürler, mesajınız iletildi. ' }),
+          'En geç 1 iş günü içinde dönerim.',
+        ]);
+      } catch (err) {
+        showStatus('error', [`${(err as Error).message} Mesajınızı doğrudan `, mailLink(), ' adresine e-postayla gönderebilirsiniz.']);
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = labelText;
+      }
+    });
+  });
+</script>

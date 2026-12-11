@@ -1,0 +1,26 @@
+---
+// Alt sayfa başlığı: menü + etiket + büyük başlık (hero zemininin sade hâli).
+import Kicker from './Kicker.astro';
+interface Props {
+  kicker: string;
+  title: string;
+  lead?: string;
+}
+const { kicker, title, lead } = Astro.props;
+---
+
+<div class="page-head">
+  <div class="px-4 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+    <Kicker>{kicker}</Kicker>
+    <h1 class="mt-4 max-w-[18ch] text-[40px] sm:text-[60px]">{title}</h1>
+    {lead && <p class="mt-5 max-w-[62ch] text-[16px] leading-relaxed text-sub sm:text-[17px]">{lead}</p>}
+  </div>
+</div>
+
+<style>
+  .page-head {
+    background:
+      radial-gradient(50% 80% at 90% 0%, rgba(110, 134, 255, 0.25), rgba(110, 134, 255, 0) 70%),
+      linear-gradient(180deg, var(--color-mist) 0%, var(--color-ground) 100%);
+  }
+</style>

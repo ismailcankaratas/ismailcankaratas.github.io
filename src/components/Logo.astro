@@ -1,0 +1,12 @@
+---
+// Marka işareti: İsmail'in çizim portresi, olduğu gibi (kırpma/renk değişikliği yok). Favicon da aynı görsel.
+import { Image } from 'astro:assets';
+import avatar from '../assets/ismail-avatar.webp';
+
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<Image src={avatar} alt="" aria-hidden="true" width={size * 2} height={size * 2} format="webp" class="block shrink-0 rounded-[10px]" style={`width:${size}px;height:${size}px`} />

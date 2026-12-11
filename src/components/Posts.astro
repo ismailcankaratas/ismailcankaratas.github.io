@@ -1,0 +1,141 @@
+---
+// Yazılar: posts.ts'teki gerçek Medium yazıları (en yeni 3). Görsel alanı soyut mavi desen.
+import Kicker from './Kicker.astro';
+import Button from './Button.astro';
+import { POSTS, trDate } from '../data/posts';
+import { SITE } from '../config';
+
+const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+---
+
+<section id="yazilar" class="px-4 pb-14 sm:px-8 sm:pb-10" aria-labelledby="yazilar-baslik">
+  <div class="reveal text-center">
+    <Kicker>Yazılar</Kicker>
+    <h2 id="yazilar-baslik" class="section-title mt-4">Yazdığım<br /> <span class="mute">notlar</span></h2>
+  </div>
+
+  <ul class="mt-12 grid gap-4 sm:mt-16 md:grid-cols-3">
+    {
+      posts.map((p, i) => (
+        <li class="reveal" style={`--d:${i * 90}ms`}>
+          <a href={p.url} target="_blank" rel="noopener" class="post card group flex h-full flex-col p-2.5 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,88,.45)]">
+            <span class={`post-vis blue-grad v${i}`} aria-hidden="true">
+              {i === 0 && (
+                <>
+                  <span class="orbit r1" />
+                  <span class="orbit r2" />
+                  <span class="orbit r3" />
+                </>
+              )}
+              {i === 1 && <span class="dots" />}
+              {i === 2 && (
+                <>
+                  <span class="bar b1" />
+                  <span class="bar b2" />
+                  <span class="bar b3" />
+                </>
+              )}
+            </span>
+            <span class="flex flex-1 items-start justify-between gap-4 px-3 pb-3 pt-5">
+              <span class="text-[18px] font-medium leading-snug tracking-[-0.03em]">{p.title}</span>
+              <span class="mt-0.5 shrink-0 rounded-full bg-ground px-2.5 py-1 text-[12px] tabular-nums text-sub">
+                <time datetime={p.date}>{trDate(p.date)}</time>
+              </span>
+            </span>
+            <span class="sr-only">(Medium, yeni sekmede açılır)</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="reveal mt-10 flex justify-center">
+    <Button href={SITE.medium} label="Tüm yazılar" external />
+  </div>
+</section>
+
+<style>
+  .post-vis {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 11;
+    border-radius: 14px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .post-vis::after {
+    content: '';
+    position: absolute;
+    inset: auto -20% -40% auto;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 65%);
+    z-index: -1;
+  }
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .r1 {
+    width: 40%;
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .r2 {
+    width: 72%;
+    aspect-ratio: 1;
+  }
+  .r3 {
+    width: 104%;
+    aspect-ratio: 1;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.4px, transparent 1.6px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(70% 70% at 30% 40%, #000, transparent);
+    mask-image: radial-gradient(70% 70% at 30% 40%, #000, transparent);
+  }
+  .bar {
+    position: absolute;
+    left: 12%;
+    height: 14%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .b1 {
+    top: 28%;
+    width: 58%;
+  }
+  .b2 {
+    top: 46%;
+    width: 72%;
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .b3 {
+    top: 64%;
+    width: 40%;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .post:hover .orbit {
+    scale: 1.08;
+  }
+  .post:hover .b3 {
+    width: 52%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit,
+    .bar {
+      transition: none;
+    }
+  }
+</style>

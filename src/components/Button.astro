@@ -1,0 +1,25 @@
+---
+// Portfon düğmesi: hap etiket + yapışık ok dairesi. Koyu bantlarda variant="light".
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'dark' | 'light';
+  size?: 'md' | 'sm';
+  block?: boolean;
+  external?: boolean;
+  class?: string;
+}
+const { href, label, variant = 'dark', size = 'md', block = false, external = false, class: cls } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', variant === 'light' && 'btn-light', size === 'sm' && 'btn-sm', block && 'btn-block', cls]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  <span class="btn-label">{label}{external && <span class="sr-only"> (yeni sekmede açılır)</span>}</span>
+  <span class="btn-arrow" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg>
+  </span>
+</a>

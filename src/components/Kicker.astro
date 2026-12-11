@@ -1,0 +1,19 @@
+---
+// Bölüm etiketi: mavi daire içinde yıldız (✳) + kısa metin.
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<p class:list={['kicker', cls]}>
+  <span class="kicker-icon" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="currentColor">
+      <rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3"></rect>
+      <rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(45 8 8)"></rect>
+      <rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(90 8 8)"></rect>
+      <rect x="6.7" y="0.5" width="2.6" height="15" rx="1.3" transform="rotate(135 8 8)"></rect>
+    </svg>
+  </span>
+  <slot />
+</p>

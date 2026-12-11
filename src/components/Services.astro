@@ -1,0 +1,225 @@
+---
+// Hizmetler (gece mavisi bant başlar): koyu panel içinde bento. Solda 2×2, sağda uzun kart.
+import Kicker from './Kicker.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { SERVICES, COMMITMENTS } from '../data/services';
+
+const [ai, voice, auto, web] = SERVICES;
+const aiTags = [
+  { t: 'Doküman', x: '4%', y: '58%', r: '-8deg' },
+  { t: 'CRM', x: '34%', y: '22%', r: '6deg' },
+  { t: 'E-posta', x: '58%', y: '62%', r: '-4deg' },
+  { t: 'Rapor', x: '8%', y: '8%', r: '5deg' },
+  { t: 'Destek', x: '66%', y: '10%', r: '-10deg' },
+  { t: 'Arama', x: '36%', y: '70%', r: '9deg' },
+];
+const bars = [10, 18, 30, 22, 44, 60, 38, 72, 52, 30, 64, 84, 56, 40, 70, 48, 26, 40, 22, 14, 26, 16, 10];
+const techs = ['TS', 'Py', 'AI', 'Next'];
+const offer = COMMITMENTS[0];
+---
+
+<section id="hizmetler" class="relative px-4 pt-44 sm:px-8 sm:pt-52" aria-labelledby="hizmetler-baslik">
+  <div class="reveal text-center">
+    <Kicker>Hizmetler</Kicker>
+    <h2 id="hizmetler-baslik" class="section-title mt-4 text-white">Geliştirdiğim<br /> <span class="mute">sistemler</span></h2>
+  </div>
+
+  <div class="panel reveal mt-12 grid gap-3 p-3 sm:mt-16 lg:grid-cols-3">
+    <div class="grid gap-3 sm:grid-cols-2 lg:col-span-2">
+      <!-- 01 · mavi -->
+      <article class="svc blue-grad text-white">
+        <p class="svc-no text-white/70">{ai.no}</p>
+        <h3 class="svc-title">{ai.short}</h3>
+        <p class="svc-text text-white/85">{ai.gain}</p>
+        <div class="svc-vis relative h-[150px]" aria-hidden="true">
+          {
+            aiTags.map((g, i) => (
+              <span class="tag float absolute !h-8 !px-3 !text-[13px]" style={`left:${g.x};top:${g.y};--r:${g.r};--fd:${-i * 0.9}s`}>
+                {g.t}
+              </span>
+            ))
+          }
+        </div>
+      </article>
+
+      <!-- 02 · beyaz -->
+      <article class="svc bg-card text-ink">
+        <p class="svc-no text-sub">{voice.no}</p>
+        <h3 class="svc-title">{voice.short}</h3>
+        <p class="svc-text text-sub">{voice.gain}</p>
+        <div class="svc-vis flex h-[150px] items-center gap-4" aria-hidden="true">
+          <span class="grid size-14 shrink-0 place-items-center rounded-full bg-electric text-white shadow-[0_12px_30px_-10px_rgba(63,91,255,.8)]">
+            <Icon name="phone" size={22} />
+          </span>
+          <svg viewBox="0 0 230 90" class="h-[90px] w-full" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="dalga" x1="0" x2="1">
+                <stop offset="0" stop-color="#3F5BFF"></stop>
+                <stop offset="1" stop-color="#6E86FF" stop-opacity="0.4"></stop>
+              </linearGradient>
+            </defs>
+            {bars.map((h, i) => <rect x={i * 10} y={45 - h / 2} width="5" height={h} rx="2.5" fill="url(#dalga)" />)}
+          </svg>
+        </div>
+      </article>
+
+      <!-- 03 · mavi -->
+      <article class="svc blue-grad text-white">
+        <p class="svc-no text-white/70">{auto.no}</p>
+        <h3 class="svc-title">{auto.short}</h3>
+        <p class="svc-text text-white/85">{auto.gain}</p>
+        <div class="svc-vis flex h-[150px] items-center" aria-hidden="true">
+          {
+            [0, 1, 2].map((n) => (
+              <>
+                {n > 0 && <span class="h-px w-5 shrink-0 border-t border-dashed border-white/60 sm:w-6" />}
+                <span class="mini" style={`--r:${[-4, 3, -2][n]}deg`}>
+                  <span class="mini-bar" />
+                  <span class="mini-line is-blue w-[80%]" />
+                  <span class="mini-line w-[55%]" />
+                  <span class="mini-line w-[68%]" />
+                </span>
+              </>
+            ))
+          }
+        </div>
+      </article>
+
+      <!-- 04 · beyaz -->
+      <article class="svc bg-card text-ink">
+        <p class="svc-no text-sub">{web.no}</p>
+        <h3 class="svc-title">{web.short}</h3>
+        <p class="svc-text text-sub">{web.gain}</p>
+        <div class="svc-vis relative h-[150px]" aria-hidden="true">
+          <svg viewBox="0 0 300 150" class="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+            <path d="M20 145 A130 120 0 0 1 280 145" fill="none" stroke="#3F5BFF" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"></path>
+          </svg>
+          {
+            techs.map((t, i) => (
+              <span
+                class="absolute grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-[13px] font-semibold tracking-[-0.02em] shadow-[0_10px_24px_-12px_rgba(15,17,23,.5)]"
+                style={`left:${[14, 37, 63, 86][i]}%;top:${[70, 24, 24, 70][i]}%;background:${i % 2 ? '#3F5BFF' : '#0F1117'};color:#fff`}
+              >
+                {t}
+              </span>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+
+    <!-- Uzun sağ kart -->
+    <article class="flex flex-col overflow-hidden rounded-[18px] bg-card text-ink">
+      <div class="offer-vis relative min-h-[240px] flex-1 overflow-hidden rounded-[14px] m-2 blue-grad" aria-hidden="true">
+        <span class="offer-arch a1"></span>
+        <span class="offer-arch a2"></span>
+        <span class="offer-arch a3"></span>
+      </div>
+      <div class="p-6 pt-4">
+        <span class="inline-flex h-8 items-center rounded-full bg-phos px-3 text-[13px] font-semibold text-ink">5 iş gününde yazılı teklif</span>
+        <h3 class="mt-4 text-[30px]">Projenizi konuşalım</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-sub">{offer.d}</p>
+        <div class="mt-6">
+          <Button href="/iletisim/?sekil=uctan-uca" label="Proje başlat" block />
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .panel {
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .svc {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    padding: 24px;
+    overflow: hidden;
+  }
+  .svc-no {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .svc-title {
+    margin-top: 10px;
+    font-size: 26px;
+  }
+  .svc-text {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    max-width: 40ch;
+  }
+  .svc-vis {
+    margin-top: auto;
+    padding-top: 18px;
+  }
+  .mini {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    max-width: 92px;
+    height: 84px;
+    padding: 0 0 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 28px -14px rgba(10, 14, 60, 0.6);
+    overflow: hidden;
+    transform: rotate(var(--r));
+  }
+  .mini-bar {
+    height: 14px;
+    background: #e4e6ec;
+    margin-bottom: 4px;
+  }
+  .mini-line {
+    height: 5px;
+    margin-left: 9px;
+    border-radius: 3px;
+    background: #c5cbf6;
+  }
+  .mini-line.is-blue {
+    background: #3f5bff;
+  }
+  .offer-arch {
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    translate: -50% 0;
+    border-radius: 999px 999px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 0;
+  }
+  .a1 {
+    width: 46%;
+    height: 62%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+  }
+  .a2 {
+    width: 70%;
+    height: 80%;
+  }
+  .a3 {
+    width: 94%;
+    height: 98%;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .offer-vis::after {
+    content: '';
+    position: absolute;
+    inset: -30% -30% auto auto;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 65%);
+  }
+</style>

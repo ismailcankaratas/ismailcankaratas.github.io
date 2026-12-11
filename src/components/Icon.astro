@@ -1,0 +1,33 @@
+---
+// Küçük çizgi ikonlar (24px ızgara, currentColor).
+interface Props {
+  name: 'home' | 'grid' | 'box' | 'pen' | 'mail' | 'sparkle' | 'window' | 'external' | 'arrow-left' | 'arrow-right' | 'phone' | 'plus' | 'user' | 'rocket' | 'dots' | 'menu' | 'close' | 'send';
+  class?: string;
+  size?: number;
+}
+const { name, class: cls, size = 20 } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  home: 'M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z',
+  grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
+  box: 'M4 8.5 12 4l8 4.5v7L12 20l-8-4.5zM4 8.5l8 4.5 8-4.5M12 13v7',
+  pen: 'M15.5 4.5l4 4L9 19H5v-4zM13 7l4 4',
+  mail: 'M4 6h16v12H4zM4.5 6.5 12 12.5l7.5-6',
+  sparkle: 'M12 3.5c.6 4.4 2.9 6.9 8 8.5-5.1 1.6-7.4 4.1-8 8.5-.6-4.4-2.9-6.9-8-8.5 5.1-1.6 7.4-4.1 8-8.5z',
+  window: 'M3.5 5.5h17v13h-17zM3.5 9.5h17M6.5 7.5h.01M9 7.5h.01',
+  external: 'M8 16 16 8M9.5 8H16v6.5',
+  'arrow-left': 'M19 12H5M10.5 6.5 5 12l5.5 5.5',
+  'arrow-right': 'M5 12h14M13.5 6.5 19 12l-5.5 5.5',
+  phone: 'M7 4h3l1.5 4-2 1.5a10 10 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2z',
+  plus: 'M12 5v14M5 12h14',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0',
+  rocket: 'M14 4.5c3 0 5.5 2.5 5.5 5.5L13 16.5 7.5 11zM7.5 11 5 11.5 3.5 14l3.5.5M13 16.5l-.5 2.5-2.5 1.5-.5-3.5M15.5 8.5h.01',
+  dots: 'M12 5.5h.01M12 12h.01M12 18.5h.01',
+  menu: 'M4 7h16M4 12h16M4 17h10',
+  close: 'M6 6l12 12M18 6 6 18',
+  send: 'M20 4 3.5 10.5l7 3 3 7zM10.5 13.5 20 4',
+};
+---
+
+<svg viewBox="0 0 24 24" width={size} height={size} class={cls} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]}></path>
+</svg>

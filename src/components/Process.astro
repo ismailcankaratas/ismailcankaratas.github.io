@@ -1,0 +1,79 @@
+---
+// Çalışma şekli: Portfon'un fiyat kartlarının yerinde. Tutar yok; büyük yazı çalışma şeklinin adıdır.
+import Kicker from './Kicker.astro';
+import Button from './Button.astro';
+import { MODES, COMMITMENTS } from '../data/services';
+
+const mode = (k: string) => MODES.find((m) => m.key === k)!;
+const c = (i: number) => COMMITMENTS[i].t.replace(/\.$/, '');
+
+const plans = [
+  {
+    dark: true,
+    small: 'Çalışma şekli 01',
+    big: 'Kısa ve net işler',
+    when: mode('kisa').when,
+    href: '/iletisim/?sekil=kisa',
+    items: [mode('kisa').title, mode('egitim').title, c(0), c(2), c(5)],
+  },
+  {
+    dark: false,
+    small: 'Çalışma şekli 02',
+    big: 'Uçtan uca proje',
+    when: mode('uctan-uca').when,
+    href: '/iletisim/?sekil=uctan-uca',
+    items: [mode('katilim').title, c(1), c(3), c(2), c(4)],
+  },
+];
+---
+
+<section class="relative px-4 pt-28 sm:px-8 sm:pt-36" aria-labelledby="calisma-baslik">
+  <div class="reveal text-center">
+    <Kicker>Çalışma şekli</Kicker>
+    <h2 id="calisma-baslik" class="section-title mt-4 text-white">Her ölçekte iş,<br /> <span class="mute">tek bir süreç</span></h2>
+  </div>
+
+  <div class="mx-auto mt-12 grid max-w-[980px] gap-4 sm:mt-16 md:grid-cols-2">
+    {
+      plans.map((p, i) => (
+        <article
+          class:list={[
+            'reveal flex flex-col rounded-[24px] p-7 sm:p-9',
+            p.dark ? 'plan-dark text-white' : 'bg-card text-ink',
+          ]}
+          style={`--d:${i * 120}ms`}
+          aria-labelledby={`plan-${i}`}
+        >
+          <p class:list={['text-[14px]', p.dark ? 'text-white/70' : 'text-sub']}>{p.small}</p>
+          <h3 id={`plan-${i}`} class="mt-4 text-[40px] sm:text-[48px]">
+            {p.big}
+          </h3>
+          <p class:list={['mt-4 text-[15px] leading-relaxed', p.dark ? 'text-white/75' : 'text-sub']}>{p.when}</p>
+          <div class="mt-8">
+            <Button href={p.href} label="Görüşelim" variant={p.dark ? 'light' : 'dark'} block />
+          </div>
+          <div class:list={['mt-8 border-t pt-7', p.dark ? 'border-white/12' : 'border-ink/10']}>
+            <p class="text-[15px] font-medium">Neler dahil</p>
+            <ul class="mt-4 space-y-3">
+              {p.items.map((t) => (
+                <li class:list={['flex items-start gap-3 text-[15px] leading-snug', p.dark ? 'text-white/85' : 'text-ink/80']}>
+                  <span class:list={['mt-[7px] size-2 shrink-0 rounded-full', p.dark ? 'bg-[#8ea0ff]' : 'bg-electric']} aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .plan-dark {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+</style>

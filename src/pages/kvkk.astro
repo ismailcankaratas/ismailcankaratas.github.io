@@ -1,0 +1,134 @@
+---
+// TASLAK — yayından önce hukuki kontrol önerilir. (Bu not sayfada gösterilmez.)
+// Kapsam: yalnız sitedeki iletişim formu (/iletisim). Form dışında kişisel veri toplanmaz.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config';
+---
+
+<Base
+  title="KVKK aydınlatma metni"
+  description="İsmail Can Karataş iletişim formunda işlenen kişisel veriler hakkında 6698 sayılı KVKK kapsamında aydınlatma metni."
+>
+  <PageHead
+    kicker="Yasal"
+    title="KVKK aydınlatma metni"
+    lead="İletişim formu aracılığıyla paylaştığınız kişisel verilerin nasıl işlendiğine dair 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında bilgilendirme."
+  />
+
+  <main id="icerik" class="px-4 pb-24 sm:px-8">
+    <article class="legal card mx-auto max-w-[860px] p-6 sm:p-12">
+      <h2>1. Veri sorumlusu</h2>
+      <p>
+        {SITE.legalName} (“Veri sorumlusu”), {SITE.city}. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+
+      <h2>2. İşlenen kişisel veriler</h2>
+      <p>İletişim formunda paylaştığınız şu bilgiler işlenir:</p>
+      <ul>
+        <li>Kimlik: ad soyad</li>
+        <li>İletişim: e-posta adresi</li>
+        <li>Mesleki bilgi: şirket adı</li>
+        <li>Talep içeriği: mesajınız, seçtiğiniz konu ve çalışma şekli, varsa paylaştığınız ilan bağlantısı</li>
+      </ul>
+      <p>
+        Form gönderimi sırasında kötüye kullanımı önlemek için IP adresiniz kısa süreli olarak sunucu belleğinde tutulur ve
+        kalıcı olarak kaydedilmez.
+      </p>
+
+      <h2>3. İşleme amacı</h2>
+      <p>
+        Kişisel verileriniz yalnızca talebinize dönüş yapılması, talebinizin değerlendirilmesi ve gerekirse teklif
+        hazırlanması amacıyla işlenir. Pazarlama iletisi gönderilmez.
+      </p>
+
+      <h2>4. Hukuki sebep ve toplama yöntemi</h2>
+      <p>
+        Veriler, sitedeki iletişim formu aracılığıyla elektronik ortamda toplanır. İşleme; KVKK m.5/2(c) uyarınca bir
+        sözleşmenin kurulmasıyla doğrudan ilgili olması ve m.5/2(f) uyarınca veri sorumlusunun meşru menfaati hukuki
+        sebeplerine dayanır.
+      </p>
+
+      <h2>5. Aktarım</h2>
+      <p>
+        Form içeriği, e-posta olarak iletilmesi için e-posta altyapısı sağlayıcısı Resend’e (Resend, Inc., ABD) aktarılır;
+        bu aktarım yurt dışına yapılır ve KVKK m.9 uyarınca formdaki onay kutusuyla verdiğiniz açık rızaya dayanır. Veriler
+        bunun dışında üçüncü kişilerle paylaşılmaz; yasal zorunluluk hâlinde yetkili kurumlarla paylaşılabilir.
+      </p>
+
+      <h2>6. Saklama süresi</h2>
+      <p>
+        Talebinizle ilgili yazışmalar, son yazışma tarihinden itibaren en fazla 2 yıl saklanır; süre sonunda silinir. Bir
+        sözleşme kurulursa ilgili yasal saklama süreleri uygulanır.
+      </p>
+
+      <h2>7. Haklarınız (KVKK m.11)</h2>
+      <p>Veri sorumlusuna başvurarak:</p>
+      <ul>
+        <li>kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
+        <li>işlenmişse buna ilişkin bilgi talep etme,</li>
+        <li>işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+        <li>yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+        <li>eksik veya yanlış işlenmişse düzeltilmesini isteme,</li>
+        <li>KVKK m.7’deki şartlar çerçevesinde silinmesini veya yok edilmesini isteme,</li>
+        <li>düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+        <li>münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
+        <li>kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme</li>
+      </ul>
+      <p>haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz.</p>
+
+      <h2>8. Başvuru</h2>
+      <p>
+        Taleplerinizi <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('KVKK başvurusu')}`}>{SITE.email}</a>
+        adresine, kimliğinizi doğrulayacak bilgilerle birlikte iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz
+        olarak sonuçlandırılır.
+      </p>
+
+      <p class="updated">Son güncelleme: 07.12.2026</p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #2a2e3a;
+  }
+  .legal h2 {
+    margin-top: 2.4em;
+    font-size: 24px;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+  .legal h2:first-child {
+    margin-top: 0;
+  }
+  .legal p,
+  .legal ul {
+    margin-top: 0.9em;
+    max-width: 70ch;
+  }
+  .legal ul {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .legal li::marker {
+    color: var(--color-electric);
+  }
+  .legal li + li {
+    margin-top: 0.35em;
+  }
+  .legal a {
+    color: var(--color-electric);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .updated {
+    margin-top: 3em !important;
+    font-size: 13px;
+    color: var(--color-sub);
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource/caveat/600.css';
+import Sidebar from '../components/Sidebar.astro';
+import '../styles/global.css';
+import { SITE } from '../config';
+import { SERVICES, FAQ } from '../data/services';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = SITE.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · Yazılım ve yapay zekâ danışmanlığı`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const isHome = Astro.url.pathname === '/';
+// og-default.png henüz yok: paylaşım görseli olarak kare portre kullanılır.
+const ogImage = new URL(SITE.photo, SITE.url).href;
+
+// Yapılandırılmış veri. İçerik sayfadaki metinle birebir aynıdır (hizmetler: Services.astro'daki 4 kart; SSS: Faq.astro'daki 5 madde).
+const personId = `${SITE.url}/#kisi`;
+const serviceId = `${SITE.url}/#danismanlik`;
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: SITE.name,
+  url: SITE.url,
+  image: ogImage,
+  email: `mailto:${SITE.email}`,
+  jobTitle: 'Yazılım ve yapay zekâ danışmanı',
+  knowsAbout: [
+    'Yapay zekâ',
+    'Yapay zekâ asistanları',
+    'Sesli yapay zekâ asistanı',
+    'AI agent geliştirme',
+    'RAG',
+    'LLM',
+    'MCP',
+    'TypeScript',
+    'Node.js',
+    'React',
+    'Next.js',
+    'Python',
+    'OpenAI',
+    'Qdrant',
+  ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'İstanbul Gedik Üniversitesi' },
+  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: SITE.country },
+  sameAs: [SITE.linkedin, SITE.github, SITE.medium].filter(Boolean),
+};
+const homeGraph = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': serviceId,
+    name: SITE.legalName,
+    url: SITE.url,
+    image: ogImage,
+    email: `mailto:${SITE.email}`,
+    description: SITE.description,
+    founder: { '@id': personId },
+    address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: SITE.country },
+    areaServed: { '@type': 'Country', name: 'Türkiye' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Hizmetler',
+      itemListElement: SERVICES.slice(0, 4).map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.short, description: s.gain, provider: { '@id': serviceId } },
+      })),
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE.url}/#sss`,
+    mainEntity: FAQ.slice(0, 5).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+const jsonLd = { '@context': 'https://schema.org', '@graph': isHome ? [person, ...homeGraph] : [person] };
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#B9C4FF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="İsmail Can Karataş’ın portre fotoğrafı" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#icerik" class="skip">İçeriğe geç</a>
+    <div class="frame">
+      <Sidebar />
+      <div class="canvas" data-canvas>
+        <slot />
+      </div>
+    </div>
+    <script>
+      // Giriş animasyonu: görünür olunca .in eklenir. Hareket azaltma tercihine uyulur.
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((e) => e.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }),
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+        );
+        els.forEach((e) => io.observe(e));
+      }
+    </script>
+  </body>
+</html>

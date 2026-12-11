@@ -1,0 +1,289 @@
+---
+// Hero: dev filigran kelime, mavi kemer + portre, uçan haplar, iki tonlu başlık, istatistik kartları.
+// Düzen container query ile kendi genişliğine göre değişir (yan menü genişliği düşer).
+import { Image } from 'astro:assets';
+import portre from '../assets/ismail-illustrasyon.png';
+import Icon from './Icon.astro';
+import { PRODUCTS } from '../data/products';
+
+const live = PRODUCTS[0];
+
+// Portrenin çevresinde uçan etiketler (İsmail'in seçimi, 2026-12-11). Sıra = konum sınıfı t1…t5.
+const TAGS = [
+  { label: 'Yapay zekâ', icon: 'sparkle', r: '-8deg', d: '0s' },
+  { label: 'Web uygulamaları', icon: 'window', r: '7deg', d: '-2.5s' },
+  { label: 'Sesli asistan', icon: 'phone', r: '-5deg', d: '-1.2s' },
+  { label: 'AI ajanları', icon: 'user', r: '6deg', d: '-3.4s' },
+  { label: 'SaaS', icon: 'box', r: '-6deg', d: '-0.6s' },
+] as const;
+---
+
+<div id="top" class="hero-bg relative">
+  <section class="hero-cq relative px-4 pb-8 pt-4 sm:px-8 sm:pb-12 sm:pt-6" aria-labelledby="hero-baslik">
+    <!-- Filigran: SVG textLength ile her genişlikte kenardan kenara uzanır. -->
+    <svg class="watermark" viewBox="0 0 1000 152" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="wm-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"></stop>
+          <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.65"></stop>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#wm-fade)">SOFTWARE DEVELOPER</text>
+    </svg>
+
+    <div class="stage">
+      <div class="arch-blue" aria-hidden="true"></div>
+      <div class="arch-photo">
+        <Image src={portre} alt="İsmail Can Karataş’ın çizim portresi" widths={[300, 460, 700, 920]} sizes="(max-width: 640px) 290px, 460px" format="webp" loading="eager" fetchpriority="high" />
+      </div>
+
+      {TAGS.map((t, i) => (
+        <span class={`tag float htag t${i + 1}`} style={`--r:${t.r};--fd:${t.d}`}>
+          <Icon name={t.icon} size={16} class="text-electric" />
+          {t.label}
+        </span>
+      ))}
+
+      <div class="hero-copy reveal">
+        <p class="text-[15px] font-medium text-sub sm:text-[16px]">Merhaba, ben İsmail.</p>
+        <h1 id="hero-baslik" class="mt-3 text-[38px] sm:text-[48px] lg:text-[52px]">
+          Yazılım ve Yapay Zeka ürünleri <span class="mute">geliştiriyorum.</span>
+        </h1>
+      </div>
+
+      <div class="hero-stats reveal" style="--d:120ms">
+        <div class="stat-back" aria-hidden="true">
+          <span class="text-[13px] text-sub">Deneyim</span>
+          <span class="text-[15px] font-medium tracking-[-0.02em]">5 yıl</span>
+        </div>
+        <a href={live.url} target="_blank" rel="noopener" class="stat-front group">
+          <span class="flex items-center justify-between text-[13px] text-sub">
+            Canlıdaki ürünüm
+            <span class="rounded-full bg-phos px-2 py-0.5 text-[11px] font-semibold text-ink">Canlıda</span>
+          </span>
+          <span class="mt-1 flex items-end justify-between gap-3">
+            <span class="text-[32px] font-medium leading-none tracking-[-0.04em]">{live.name}</span>
+            <span class="grid size-9 place-items-center rounded-full bg-electric text-white transition-transform duration-300 group-hover:rotate-45">
+              <Icon name="external" size={16} />
+            </span>
+          </span>
+          <span class="sr-only">(yeni sekmede açılır). Deneyim: 5 yıl.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .hero-bg {
+    background:
+      radial-gradient(50% 55% at 50% 62%, rgba(63, 91, 255, 0.28), rgba(63, 91, 255, 0) 70%),
+      radial-gradient(40% 40% at 90% 10%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, var(--color-mist) 0%, #d4dbff 45%, var(--color-ground) 100%);
+  }
+  .hero-cq {
+    container-type: inline-size;
+  }
+  .watermark {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 18px;
+    overflow: visible;
+  }
+  .watermark text {
+    font-family: var(--font-sans);
+    font-size: 150px;
+    font-weight: 600;
+    letter-spacing: -6px;
+  }
+
+  .stage {
+    position: relative;
+    height: 540px;
+    margin-top: -64px;
+  }
+  .arch-blue,
+  .arch-photo {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 58%, transparent 98%);
+  }
+  .arch-blue {
+    width: 390px;
+    height: 430px;
+    border-radius: 195px 195px 0 0;
+    background:
+      radial-gradient(70% 50% at 50% 18%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, #3f5bff 0%, #6e86ff 100%);
+    box-shadow: 0 40px 100px -20px rgba(63, 91, 255, 0.75);
+  }
+  /* Dekupe çizim portre: mavi kemerin önünde durur, başı kemerin üstünden taşar (Portfon). */
+  .arch-photo {
+    width: 460px;
+    height: 482px;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  }
+  .arch-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 24px 40px rgba(18, 24, 88, 0.25));
+  }
+
+  .htag {
+    position: absolute;
+    z-index: 3;
+  }
+  .t1 { left: calc(50% - 340px); top: 110px; }
+  .t2 { left: calc(50% + 190px); top: 250px; }
+  .t3 { left: calc(50% - 400px); top: 300px; }
+  .t4 { left: calc(50% + 170px); top: 90px; }
+  .t5 { left: calc(50% + 150px); top: 390px; }
+
+
+  .hero-copy {
+    position: absolute;
+    left: 0;
+    bottom: 8px;
+    z-index: 2;
+    max-width: 380px;
+  }
+  .hero-stats {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    z-index: 2;
+    width: 270px;
+    padding-top: 54px;
+  }
+  .stat-back {
+    position: absolute;
+    top: 0;
+    left: 14px;
+    right: 14px;
+    height: 110px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .stat-front {
+    position: relative;
+    display: block;
+    padding: 18px 18px 18px 20px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 50px -24px rgba(18, 24, 88, 0.5);
+  }
+
+  /* Orta genişlik: daha küçük kemer, aynı düzen */
+  @container (max-width: 1099px) {
+    .arch-blue {
+      width: 320px;
+      height: 380px;
+      border-radius: 160px 160px 0 0;
+    }
+    .arch-photo {
+      width: 390px;
+      height: 408px;
+    }
+    .hero-copy {
+      max-width: 320px;
+    }
+    .hero-copy h1 {
+      font-size: 42px;
+    }
+    .hero-stats {
+      width: 240px;
+    }
+    .t1 { left: calc(50% - 300px); }
+    .t2 { left: calc(50% + 150px); }
+    .t3 { left: calc(50% - 330px); }
+    .t4 { left: calc(50% + 130px); }
+    .t5 { left: calc(50% + 120px); }
+  }
+
+  /* Dar: üst üste */
+  @container (max-width: 860px) {
+    .stage {
+      height: auto;
+      padding-top: 470px;
+    }
+    .arch-blue {
+      top: 80px;
+      bottom: auto;
+    }
+    .arch-photo {
+      top: 30px;
+      bottom: auto;
+    }
+    .hero-copy,
+    .hero-stats {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+    }
+    .hero-copy {
+      margin-top: -36px;
+      max-width: 560px;
+    }
+    .hero-copy h1 {
+      font-size: 44px;
+    }
+    .hero-stats {
+      margin-top: 28px;
+      width: min(100%, 320px);
+    }
+  }
+  @container (max-width: 600px) {
+    .watermark {
+      margin-top: 22px;
+    }
+    .stage {
+      margin-top: -20px;
+      padding-top: 360px;
+    }
+    .arch-blue {
+      top: 64px;
+      width: 280px;
+      height: 296px;
+      border-radius: 140px 140px 0 0;
+    }
+    .arch-photo {
+      top: 30px;
+      width: 290px;
+      height: 304px;
+    }
+    .t1 { left: 0; top: 96px; }
+    .t2 { left: auto; right: 0; top: 214px; }
+    .t3 { left: 0; top: 300px; }
+    .t4 { left: auto; right: 0; top: 40px; }
+    .t5 { display: none; }
+    .htag {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .hero-copy {
+      margin-top: -20px;
+    }
+    .hero-copy h1 {
+      font-size: 38px;
+    }
+  }
+</style>

@@ -1,0 +1,370 @@
+---
+// Sol sabit yan menü (KREE8 düzeni). ≥1024px: sabit sütun. Altında: üst bar + çekmece.
+// Çekmece: Esc, dış tıklama ve bağlantı tıklaması kapatır; açıkken odak menüde tutulur, tuval inert olur.
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, localHref } from '../config';
+import { EXPERIENCE } from '../data/about';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const links = [
+  { href: '/#top', label: 'Ana sayfa', icon: 'home' },
+  { href: '/#hakkimda', label: 'Hakkımda', icon: 'user' },
+  { href: '/#projeler', label: 'Projeler', icon: 'box' },
+  { href: '/#hizmetler', label: 'Hizmetler', icon: 'grid' },
+  { href: '/#yazilar', label: 'Yazılar', icon: 'pen' },
+] as const;
+const brandHref = isHome ? '#top' : '/';
+const label = 'mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-sub/80';
+---
+
+<!-- Mobil / tablet üst bar -->
+<div class="topbar">
+  <a href={brandHref} class="flex items-center gap-2.5 rounded-xl" aria-label="İsmail Can Karataş, ana sayfa">
+    <Logo size={32} />
+    <span class="text-[16px] font-semibold tracking-[-0.03em]" aria-hidden="true">İsmail Can</span>
+  </a>
+  <button type="button" class="side-btn" aria-controls="yan-menu" aria-expanded="false" data-drawer-open>
+    <Icon name="menu" size={20} />
+    <span class="sr-only">Menüyü aç</span>
+  </button>
+</div>
+
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+<aside id="yan-menu" class="side" aria-label="Yan menü" data-drawer>
+  <div class="flex items-center justify-between gap-2">
+    <a href={brandHref} class="flex min-w-0 items-center gap-2.5 rounded-xl" aria-label="İsmail Can Karataş, ana sayfa">
+      <Logo size={34} />
+      <span class="truncate text-[16px] font-semibold tracking-[-0.03em]" aria-hidden="true">İsmail Can</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <button type="button" class="side-btn" popovertarget="ek-menu" aria-label="Diğer bağlantılar" data-more>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5.5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="18.5" r="1.8"></circle>
+        </svg>
+      </button>
+      <button type="button" class="side-btn drawer-close" data-drawer-close>
+        <Icon name="close" size={18} />
+        <span class="sr-only">Menüyü kapat</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="ek-menu" popover class="more-menu">
+    <ul>
+      <li><a href={SITE.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+      <li><a href={SITE.medium} target="_blank" rel="noopener">Medium<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+      {SITE.linkedin && <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
+      <li><a href="/kvkk/">KVKK</a></li>
+    </ul>
+  </div>
+
+  <nav aria-label="Ana menü" class="mt-7">
+    <ul class="space-y-1" data-spy-nav>
+      {
+        links.map((n, i) => (
+          <li>
+            <a
+              href={localHref(n.href, path)}
+              data-spy={n.href.split('#')[1]}
+              aria-current={isHome && i === 0 ? 'true' : undefined}
+              class="side-link"
+            >
+              <span class="flex items-center gap-3">
+                <Icon name={n.icon} size={18} />
+                {n.label}
+              </span>
+              <span class="side-arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={14} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="mt-8">
+    <p class={label}>İletişim</p>
+    <ul class="space-y-1">
+      <li>
+        <a href="/iletisim/" class="side-link">
+          <span class="flex items-center gap-3"><Icon name="rocket" size={18} />Proje başlat</span>
+        </a>
+      </li>
+      <li>
+        <a href={`mailto:${SITE.email}`} class="side-link">
+          <span class="flex items-center gap-3"><Icon name="send" size={18} />Mesaj gönder</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="mt-auto pt-8">
+    <p class={label}>Çalıştığım yerler</p>
+    <ul class="space-y-1.5 px-3 text-[14px] text-ink/75">
+      {EXPERIENCE.map((e) => <li>{e.short ?? e.org}</li>)}
+    </ul>
+  </div>
+</aside>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 8px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 8px 8px 8px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -20px rgba(18, 24, 88, 0.5);
+  }
+  .side-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    color: var(--color-ink);
+    transition: background-color 0.2s ease;
+  }
+  .side-btn:hover {
+    background: rgba(63, 91, 255, 0.1);
+  }
+  .topbar .side-btn {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px 20px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 30px 70px -45px rgba(18, 24, 88, 0.55);
+    overflow-y: auto;
+  }
+  /* Masaüstü: sabit sütun */
+  @media (min-width: 1024px) {
+    .side {
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      max-height: 980px;
+    }
+  }
+  /* Mobil / tablet: çekmece */
+  @media (max-width: 1023.98px) {
+    .side {
+      position: fixed;
+      top: 8px;
+      bottom: 8px;
+      left: 8px;
+      z-index: 70;
+      width: min(300px, calc(100vw - 48px));
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateX(calc(-100% - 16px));
+      visibility: hidden;
+      transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s linear 0.35s;
+    }
+    .side.is-open {
+      transform: none;
+      visibility: visible;
+      transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s;
+    }
+  }
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(18, 24, 88, 0.35);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  @media (min-width: 1024px) {
+    .drawer-backdrop,
+    .topbar,
+    .drawer-close {
+      display: none !important;
+    }
+  }
+
+  .side-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 44px;
+    padding: 0 8px 0 12px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-sub);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .side-link:hover {
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .side-link :global(svg) {
+    flex: none;
+  }
+  .side-arrow {
+    display: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--color-electric);
+    color: #fff;
+  }
+  .side-link[aria-current='true'] {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 8px 20px -12px rgba(18, 24, 88, 0.45);
+  }
+  .side-link[aria-current='true'] > span:first-child {
+    color: var(--color-ink);
+  }
+  .side-link[aria-current='true'] :global(svg) {
+    color: var(--color-electric);
+  }
+  .side-link[aria-current='true'] .side-arrow {
+    display: grid;
+  }
+  .side-link[aria-current='true'] .side-arrow :global(svg) {
+    color: #fff;
+  }
+
+  .more-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    min-width: 180px;
+    padding: 6px;
+    border: 1px solid rgba(15, 17, 23, 0.08);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 40px -20px rgba(18, 24, 88, 0.5);
+  }
+  .more-menu a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--color-ink);
+  }
+  .more-menu a:hover {
+    background: var(--color-ground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .side,
+    .side.is-open {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const aside = document.getElementById('yan-menu')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-drawer-open]')!;
+  const closeBtn = aside.querySelector<HTMLButtonElement>('[data-drawer-close]')!;
+  const backdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]')!;
+  const canvas = document.querySelector<HTMLElement>('[data-canvas]');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const focusables = () =>
+    Array.from(aside.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter((el) => el.offsetParent !== null);
+
+  let isOpen = false;
+  const open = () => {
+    isOpen = true;
+    aside.classList.add('is-open');
+    aside.setAttribute('role', 'dialog');
+    aside.setAttribute('aria-modal', 'true');
+    openBtn.setAttribute('aria-expanded', 'true');
+    backdrop.hidden = false;
+    if (canvas) canvas.inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => focusables()[0]?.focus());
+  };
+  const close = (returnFocus = true) => {
+    if (!isOpen) return;
+    isOpen = false;
+    aside.classList.remove('is-open');
+    aside.removeAttribute('role');
+    aside.removeAttribute('aria-modal');
+    openBtn.setAttribute('aria-expanded', 'false');
+    backdrop.hidden = true;
+    if (canvas) canvas.inert = false;
+    document.documentElement.style.overflow = '';
+    if (returnFocus) openBtn.focus();
+  };
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', () => close());
+  backdrop.addEventListener('click', () => close());
+  aside.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => close(false)));
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Tab') {
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  desktop.addEventListener('change', (e) => e.matches && close(false));
+
+  // ⋮ menüsü: düğmenin altına konumla (popover; Esc ve dış tıklama tarayıcıda yerleşik).
+  const more = document.getElementById('ek-menu');
+  const moreBtn = aside.querySelector<HTMLElement>('[data-more]');
+  more?.addEventListener('beforetoggle', (e) => {
+    if ((e as Event & { newState?: string }).newState !== 'open' || !moreBtn) return;
+    const r = moreBtn.getBoundingClientRect();
+    more.style.top = `${r.bottom + 6}px`;
+    more.style.left = `${Math.max(8, r.right - 180)}px`;
+  });
+
+  // Kaydırırken aktif bağlantı (yalnız ana sayfa).
+  if (location.pathname === '/') {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy-nav] a[data-spy]'));
+    const sections = links.map((a) => document.getElementById(a.dataset.spy!)).filter((s): s is HTMLElement => !!s);
+    const setActive = (id: string) =>
+      links.forEach((a) => (a.dataset.spy === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if ('IntersectionObserver' in window && sections.length) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), {
+        rootMargin: '-45% 0px -50% 0px',
+      });
+      sections.forEach((s) => io.observe(s));
+    }
+  }
+</script>

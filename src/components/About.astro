@@ -1,0 +1,116 @@
+---
+// Hakkımda: etiket + büyük paragraf başlık, altında portre ve 2×2 bento.
+import Kicker from './Kicker.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { EXPERIENCE } from '../data/about';
+import { PRODUCTS } from '../data/products';
+import { CTA, SITE } from '../config';
+
+const live = PRODUCTS[0];
+const skills = ['TypeScript', 'Python', 'RAG', 'Next.js', 'MCP'];
+const ring = ['#3F5BFF', '#121858', '#6E86FF', '#0F1117'];
+---
+
+<section id="hakkimda" class="px-4 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-20" aria-labelledby="hakkimda-baslik">
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <div class="reveal lg:col-span-3 lg:pt-3">
+      <Kicker>Hakkımda</Kicker>
+    </div>
+    <div class="reveal lg:col-span-9" style="--d:80ms">
+      <h2 id="hakkimda-baslik" class="text-[28px] leading-[1.14] tracking-[-0.035em] sm:text-[38px] lg:text-[44px]">
+        2021’den beri yazılım, <span class="mute">son iki yıldır yapay zekâ.</span>
+      </h2>
+      <div class="mt-8">
+        <Button href={CTA.href} label={CTA.label} />
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-12">
+    <div class="portrait reveal lg:col-span-5">
+      <img src="/ismail.jpg" width="800" height="800" loading="lazy" decoding="async" alt="İsmail Can Karataş’ın portre fotoğrafı" />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:grid-rows-[auto_1fr]">
+      <div class="card reveal flex items-end justify-between gap-4 p-6" style="--d:60ms">
+        <div>
+          <p class="text-[14px] text-sub">Sektörde</p>
+          <p class="mt-1 text-[20px] font-medium tracking-[-0.03em]">2021’den beri</p>
+        </div>
+        <p class="text-[52px] font-medium leading-none tracking-[-0.05em] text-electric">5 yıl</p>
+      </div>
+
+      <a href={live.url} target="_blank" rel="noopener" class="card reveal group flex items-end justify-between gap-4 p-6 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,88,.45)]" style="--d:120ms">
+        <div>
+          <p class="text-[14px] text-sub">Canlıdaki ürün</p>
+          <p class="mt-1 text-[32px] font-medium leading-none tracking-[-0.04em]">{live.name}</p>
+        </div>
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45">
+          <Icon name="external" size={18} />
+        </span>
+        <span class="sr-only">(yeni sekmede açılır)</span>
+      </a>
+
+      <div class="card reveal flex min-h-[230px] flex-col justify-between p-6" style="--d:180ms">
+        <div>
+          <h3 class="text-[24px]">Çalıştığım yerler</h3>
+          <p class="mt-2 max-w-[30ch] text-[14px] leading-relaxed text-sub">
+            {EXPERIENCE.map((e) => e.org).join(' · ')}
+          </p>
+        </div>
+        <ul class="mt-6 flex" aria-label="Şirket baş harfleri">
+          {
+            EXPERIENCE.map((e, i) => (
+              <li
+                class="-ml-2.5 grid size-14 place-items-center rounded-full border-[3px] border-card text-[15px] font-semibold tracking-[-0.02em] text-white first:ml-0"
+                style={`background:${ring[i % ring.length]}`}
+                title={e.org}
+              >
+                <span aria-hidden="true">{e.mark}</span>
+                <span class="sr-only">{e.org}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="card reveal flex min-h-[230px] flex-col justify-between p-6" style="--d:240ms">
+        <div>
+          <h3 class="text-[24px]">Analizden canlıya</h3>
+          <p class="mt-2 max-w-[32ch] text-[14px] leading-relaxed text-sub">{SITE.slogan}</p>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Kullandığım teknolojiler">
+          {
+            skills.map((s, i) => (
+              <li
+                class:list={['tag', i === 2 && 'tilt tag-phos']}
+                style={i === 2 ? '--r:-9deg' : undefined}
+              >
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portrait {
+    position: relative;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: 62% 40%;
+  }
+</style>

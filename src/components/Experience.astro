@@ -1,0 +1,159 @@
+---
+// Deneyim: Portfon'un müşteri yorumu kartının yerinde. Numaralar ve oklar deneyimler arasında geçiş yapar.
+import Icon from './Icon.astro';
+import { EXPERIENCE } from '../data/about';
+---
+
+<section id="deneyim" class="relative px-4 pb-36 pt-28 sm:px-8 sm:pb-56 sm:pt-36" aria-labelledby="deneyim-baslik">
+  <h2 id="deneyim-baslik" class="section-title reveal text-white">Çalıştığım<br /> <span class="mute">ekipler</span></h2>
+
+  <div class="exp reveal mt-10 grid gap-3 rounded-[26px] bg-card p-3 text-ink sm:mt-12 lg:grid-cols-12" data-exp>
+    <div class="flex flex-col gap-6 p-4 sm:flex-row sm:gap-8 sm:p-7 lg:col-span-7">
+      <ol class="flex shrink-0 gap-2.5 sm:flex-col" aria-label="Deneyimler">
+        {
+          EXPERIENCE.map((e, i) => (
+            <li>
+              <button
+                type="button"
+                class="exp-dot grid size-10 place-items-center rounded-full border border-ink/15 text-[14px] font-medium transition-colors hover:border-ink"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                aria-controls={`deneyim-${i}`}
+                data-exp-dot={i}
+              >
+                <span aria-hidden="true">{i + 1}</span>
+                <span class="sr-only">{`${i + 1}. deneyim: ${e.org}`}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <span class="inline-flex h-8 w-fit items-center rounded-full bg-ink px-3.5 text-[13px] font-medium text-white">Deneyim</span>
+        <div class="mt-6 flex-1" aria-live="polite">
+          {
+            EXPERIENCE.map((e, i) => (
+              <div id={`deneyim-${i}`} data-exp-panel={i} hidden={i !== 0} class="exp-panel">
+                <p class="text-[19px] leading-[1.45] tracking-[-0.02em] sm:text-[23px]">{e.text}</p>
+                <div class="mt-8">
+                  <p class="text-[17px] font-semibold tracking-[-0.02em]">{e.org}</p>
+                  <p class="mt-1 text-[14px] text-sub">
+                    {e.role} · {e.when}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="mt-8 flex justify-end gap-2">
+          <button type="button" class="exp-nav" data-exp-prev aria-label="Önceki deneyim">
+            <Icon name="arrow-left" size={20} />
+          </button>
+          <button type="button" class="exp-nav" data-exp-next aria-label="Sonraki deneyim">
+            <Icon name="arrow-right" size={20} />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-vis blue-grad relative min-h-[260px] overflow-hidden rounded-[18px] lg:col-span-5" aria-hidden="true">
+      <span class="vis-arch v1"></span>
+      <span class="vis-arch v2"></span>
+      {
+        EXPERIENCE.map((e, i) => (
+          <div class="vis-item absolute inset-0 flex flex-col justify-between p-7" data-exp-visual={i} hidden={i !== 0}>
+            <span class="text-[14px] text-white/75 tabular-nums">
+              {String(i + 1).padStart(2, '0')} / {String(EXPERIENCE.length).padStart(2, '0')}
+            </span>
+            <span class="vis-mark">{e.mark}</span>
+            <span class="text-[15px] font-medium text-white">{e.org}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-dot[aria-pressed='true'] {
+    background: var(--color-electric);
+    border-color: var(--color-electric);
+    color: #fff;
+  }
+  .exp-nav {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    transition: background-color 0.2s ease;
+  }
+  .exp-nav:hover {
+    background: var(--color-electric);
+  }
+  .exp-panel:not([hidden]),
+  .vis-item:not([hidden]) {
+    animation: gir 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes gir {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .vis-mark {
+    align-self: center;
+    font-size: clamp(96px, 14vw, 168px);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 30px 60px rgba(10, 14, 60, 0.35);
+  }
+  .vis-arch {
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    translate: -50% 0;
+    border-radius: 999px 999px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 0;
+  }
+  .v1 {
+    width: 62%;
+    height: 78%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  }
+  .v2 {
+    width: 88%;
+    height: 96%;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .exp-panel:not([hidden]),
+    .vis-item:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp]').forEach((root) => {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-exp-panel]'));
+    const visuals = Array.from(root.querySelectorAll<HTMLElement>('[data-exp-visual]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-exp-dot]'));
+    const n = panels.length;
+    let cur = 0;
+    const show = (i: number) => {
+      cur = (i + n) % n;
+      panels.forEach((p, k) => (p.hidden = k !== cur));
+      visuals.forEach((v, k) => (v.hidden = k !== cur));
+      dots.forEach((d, k) => d.setAttribute('aria-pressed', String(k === cur)));
+    };
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    root.querySelector('[data-exp-prev]')?.addEventListener('click', () => show(cur - 1));
+    root.querySelector('[data-exp-next]')?.addEventListener('click', () => show(cur + 1));
+  });
+</script>

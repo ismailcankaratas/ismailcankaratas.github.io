@@ -1,0 +1,99 @@
+---
+// Çağrı bandı + alt bilgi (gece mavisi, sağ üstte mavi parıltı).
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { SITE, FOOTER_NAV, localHref } from '../config';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+
+const socials = [
+  {
+    href: SITE.github,
+    label: 'GitHub',
+    d: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+    fill: true,
+  },
+  {
+    href: SITE.linkedin,
+    label: 'LinkedIn',
+    d: 'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5z',
+    fill: true,
+  },
+  {
+    href: SITE.medium,
+    label: 'Medium',
+    d: 'M13.5 12a6.8 6.8 0 1 1-13.5 0 6.8 6.8 0 0 1 13.5 0zM21 12c0 3.5-1.5 6.4-3.4 6.4s-3.4-2.9-3.4-6.4 1.5-6.4 3.4-6.4S21 8.5 21 12M24 12c0 3.2-.5 5.8-1.2 5.8s-1.2-2.6-1.2-5.8.5-5.8 1.2-5.8S24 8.8 24 12z',
+    fill: true,
+  },
+  { href: `mailto:${SITE.email}`, label: 'E-posta', d: '', fill: false },
+].filter((s) => s.href);
+---
+
+<footer class="night-end on-dark relative overflow-hidden px-4 pb-8 pt-44 text-white sm:px-8 sm:pt-52" aria-labelledby="cagri-baslik">
+  <span class="glow" style="width:760px;height:760px;right:-260px;top:60px" aria-hidden="true"></span>
+
+  <div class="reveal flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <h2 id="cagri-baslik" class="section-title max-w-[14ch] text-white">Birlikte bir şey<br /> <span class="mute">kuralım mı?</span></h2>
+    <Button href={`mailto:${SITE.email}`} label="Yaz bana" variant="light" />
+  </div>
+
+  <nav aria-label="Alt menü" class="reveal mt-14 sm:mt-20">
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {
+        FOOTER_NAV.map((n, i) => {
+          const active = isHome && i === 0;
+          return (
+            <li>
+              <a
+                href={localHref(n.href, path)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'group flex h-[120px] flex-col justify-between rounded-[18px] p-5 transition-colors sm:h-[136px]',
+                  active ? 'bg-white text-ink' : 'border border-white/25 text-white hover:border-white/70 hover:bg-white/5',
+                ]}
+              >
+                <span class="flex items-start justify-between">
+                  <Icon name={n.icon} size={22} />
+                  <Icon name="arrow-right" size={18} class="-rotate-45 opacity-60 transition-transform duration-300 group-hover:rotate-0" />
+                </span>
+                <span class="text-[17px] font-medium tracking-[-0.02em]">{n.label}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <div class="mt-12 flex flex-col items-center gap-6 border-t border-white/15 pt-7 text-[14px] text-white/75 lg:flex-row lg:justify-between">
+    <p class="order-3 text-center lg:order-1 lg:text-left">© 2026 {SITE.legalName}</p>
+    <ul class="order-1 flex gap-2.5 lg:order-2" aria-label="Sosyal bağlantılar">
+      {
+        socials.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              target={s.href.startsWith('http') ? '_blank' : undefined}
+              rel={s.href.startsWith('http') ? 'noopener' : undefined}
+              aria-label={s.href.startsWith('http') ? `${s.label} (yeni sekmede açılır)` : `${s.label}: ${SITE.email}`}
+              class="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              {s.fill ? (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d={s.d} />
+                </svg>
+              ) : (
+                <Icon name="mail" size={19} />
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="order-2 flex gap-6 lg:order-3">
+      <li><a href="/kvkk/" class="hover:text-white">KVKK</a></li>
+      <li><a href="/iletisim/" class="hover:text-white">İletişim</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,107 @@
+---
+// Projeler: PRODUCTS listesinden beslenen büyük yatay kartlar. Yeni proje = products.ts'e yeni nesne.
+import { Image } from 'astro:assets';
+import Kicker from './Kicker.astro';
+import Button from './Button.astro';
+import { PRODUCTS } from '../data/products';
+---
+
+<section id="projeler" class="px-4 pb-24 sm:px-8 sm:pb-32" aria-labelledby="projeler-baslik">
+  <div class="reveal text-center">
+    <Kicker>Projeler</Kicker>
+    <h2 id="projeler-baslik" class="section-title mt-4">Canlıya aldığım<br /> <span class="mute">projeler</span></h2>
+  </div>
+
+  <div class="mt-12 space-y-4 sm:mt-16">
+    {
+      PRODUCTS.map((p, i) => (
+        <article class="card reveal grid gap-3 p-3 lg:grid-cols-12" aria-labelledby={`proje-${p.id}`}>
+          <div class="relative flex min-h-[300px] flex-col p-4 sm:p-7 lg:col-span-5 lg:min-h-[440px]">
+            <span class="pointer-events-none absolute right-4 top-1 select-none text-[88px] font-medium leading-none tracking-[-0.06em] text-electric/[0.14] sm:right-6 sm:text-[120px]" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p class="flex flex-wrap items-center gap-2 text-[14px] text-sub">{p.status === 'Canlı' && <span class="rounded-full bg-phos px-2.5 py-0.5 text-[12px] font-semibold text-ink">Canlıda</span>}{p.category}</p>
+            <h3 id={`proje-${p.id}`} class="mt-2 text-[40px] sm:text-[52px]">
+              {p.name}
+            </h3>
+            <div class="mt-auto pt-10">
+              <p class="max-w-[42ch] text-[16px] leading-relaxed text-sub">{p.summary}</p>
+              <div class="mt-6">
+                <Button href={p.url} label="Projeyi incele" external />
+              </div>
+            </div>
+          </div>
+          <div class="shot blue-grad relative min-h-[260px] overflow-hidden rounded-[16px] lg:col-span-7">
+            <span class="shot-glow" aria-hidden="true" />
+            {p.image && (
+              <Image
+                src={p.image.src}
+                alt={p.image.alt}
+                widths={[640, 960, 1400]}
+                sizes="(max-width: 1024px) 100vw, 700px"
+                class="shot-img"
+              />
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .shot {
+    isolation: isolate;
+  }
+  .shot-glow {
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 65%);
+    z-index: -1;
+  }
+  .shot::before {
+    /* ince kemer çizgileri: hero'daki kemerin yankısı */
+    content: '';
+    position: absolute;
+    left: -12%;
+    bottom: -55%;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 0 0 40px rgba(255, 255, 255, 0.04),
+      0 0 0 41px rgba(255, 255, 255, 0.16);
+    z-index: -1;
+  }
+  .shot :global(.shot-img) {
+    position: absolute;
+    left: 9%;
+    top: 16%;
+    width: 112%;
+    max-width: none;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 40px 80px -30px rgba(10, 14, 60, 0.7);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  article:hover .shot :global(.shot-img) {
+    transform: translate(-10px, -6px);
+  }
+  @media (max-width: 640px) {
+    .shot :global(.shot-img) {
+      left: 7%;
+      top: 14%;
+      width: 150%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    article:hover .shot :global(.shot-img) {
+      transform: none;
+    }
+  }
+</style>
