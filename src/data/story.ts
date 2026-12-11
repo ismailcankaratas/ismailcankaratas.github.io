@@ -33,7 +33,6 @@ export const STORY: StoryBlock[] = [
     type: 'p',
     text: 'Şirketler için de aynı işi yapıyorum: yapay zekâ asistanları, sesli asistanlar, süreç otomasyonu ve web uygulamaları. Sıfırdan bir proje, süren bir projeye katılım ya da küçük, tek seferlik bir iş olabilir.',
   },
-  { type: 'p', text: 'Fikir kâğıtta kalmasın, ((kullanılsın)).' },
   { type: 'sign', text: '— İsmail' },
 ];
 
