@@ -1,0 +1,86 @@
+---
+import AppPage from '../../layouts/AppPage.astro';
+import { SITE } from '../../config';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Yumo destek')}`;
+---
+
+<AppPage
+  title="Yumo: Ay İzi · Destek"
+  description="Yumo: Ay İzi oyun desteği: geceler, kalpler, reklamlar ve iletişim. Game support for Yumo: Ay İzi."
+  path="/yumo/destek"
+  heading="Destek"
+  lead="Yol taşlarını döndür, ay ışığı kesintisiz uzansın, Yumo sürüsüne yürüsün. Takıldığın yer olursa buradayız."
+  other={{ href: '/yumo/gizlilik', label: 'Gizlilik' }}
+>
+  <section>
+    <h2>Kaç gece var?</h2>
+    <p>300 gece. İlk 100 gece “tek battaniye”, 101–300 arası “Ay Yorganı”.</p>
+  </section>
+  <section>
+    <h2>İki taş neden birlikte dönüyor?</h2>
+    <p>Aynı yıldız işaretli taşlar eştir. Birine dokununca ikisi de çeyrek tur döner; tek hamle sayılır.</p>
+  </section>
+  <section>
+    <h2>Kalpler nasıl dolar?</h2>
+    <p>Kalpler saatte bir dolar. Biraz beklemen yeter.</p>
+  </section>
+  <section>
+    <h2>Yeniden başlatmak kalp götürür mü?</h2>
+    <p>İlk 10 gecede götürmez. Sonraki gecelerde her gecenin ilk yeniden başlatması bedava, sonrakiler 1 kalp.</p>
+  </section>
+  <section>
+    <h2>Reklam izlersem ne olur?</h2>
+    <p>İstersen ödüllü bir reklam izleyip kalp, ek hamle ya da ipucu alabilirsin. Reklamı yarıda bırakırsan ödül gelmez. İlk 10 gecede reklam yok.</p>
+  </section>
+  <section>
+    <h2>Reklam açılmıyor</h2>
+    <p>İnternet bağlantını kontrol edip biraz sonra yeniden dene. Yine olmazsa ekrandaki parantez içindeki kodu destek e-postasına yaz.</p>
+  </section>
+  <section>
+    <h2>Telefon değiştirirsem ne olur?</h2>
+    <p>İlerleme yalnız cihazında saklanır. Yeni telefona taşınmaz; uygulamayı silersen de gider.</p>
+  </section>
+  <section>
+    <h2>Bize yaz</h2>
+    <p><a href={mail}>{SITE.email}</a></p>
+    <p>Cihaz modelini, oyun sürümünü, kaçıncı gecede olduğunu ve ne olduğunu yaz.</p>
+  </section>
+
+  <Fragment slot="en">
+    <h2 class="lang-title">Support</h2>
+    <p class="mb-8">Turn the path tiles until the moonlight connects, and Yumo walks back to the flock. If you get stuck, we are here.</p>
+    <section>
+      <h3>How many nights are there?</h3>
+      <p>300 nights. The first 100 make “one blanket”; nights 101–300 are the “Moon Quilt”.</p>
+    </section>
+    <section>
+      <h3>Why do two tiles turn together?</h3>
+      <p>Tiles with matching stars are linked. Tap one and both turn a quarter; it counts as one move.</p>
+    </section>
+    <section>
+      <h3>How do hearts come back?</h3>
+      <p>One heart returns every hour. A short wait is all it takes.</p>
+    </section>
+    <section>
+      <h3>Does restarting cost a heart?</h3>
+      <p>Not in the first 10 nights. After that, the first restart of each night is free and later ones cost 1 heart.</p>
+    </section>
+    <section>
+      <h3>What do I get for watching an ad?</h3>
+      <p>If you like, watch a rewarded ad for a heart, extra moves or a hint. Leaving early gives no reward. There are no ads in the first 10 nights.</p>
+    </section>
+    <section>
+      <h3>The ad will not open</h3>
+      <p>Check your connection and try again a little later. If it still fails, email support the code shown in parentheses on the screen.</p>
+    </section>
+    <section>
+      <h3>What if I change phones?</h3>
+      <p>Progress is stored only on your device. It does not move to a new phone, and deleting the app removes it.</p>
+    </section>
+    <section>
+      <h3>Write to us</h3>
+      <p><a href={mail}>{SITE.email}</a></p>
+      <p>Include your device model, game version, night number and what happened.</p>
+    </section>
+  </Fragment>
+</AppPage>

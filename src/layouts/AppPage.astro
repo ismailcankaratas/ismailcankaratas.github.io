@@ -1,0 +1,135 @@
+---
+// Uygulama sayfaları (gizlilik, destek): yan menü ve site gezinmesi olmayan sade metin düzeni. Türkçe üstte, İngilizce altta.
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+import Kicker from '../components/Kicker.astro';
+import { SITE } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+  lead: string;
+  other: { href: string; label: string };
+}
+const { title, description, path, heading, lead, other } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="48x48 32x32 16x16" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" type="image/png" sizes="180x180" />
+    <meta name="theme-color" content="#B9C4FF" />
+  </head>
+  <body>
+    <a href="#icerik" class="skip">İçeriğe geç</a>
+    <div class="mx-auto max-w-[820px] p-2 sm:p-4" id="ust">
+      <div class="canvas">
+        <header class="head on-dark relative isolate overflow-hidden px-5 py-8 text-white sm:px-12 sm:py-12">
+          <span class="glow" style="width:520px;height:520px;right:-220px;top:-280px" aria-hidden="true"></span>
+          <Kicker>Yumo: Ay İzi</Kicker>
+          <h1 class="mt-4 text-[36px] sm:text-[52px]">{heading}</h1>
+          <p class="mt-4 max-w-[52ch] text-mist">{lead}</p>
+          <nav aria-label="Sayfa bağlantıları" class="mt-6 flex flex-wrap gap-2">
+            <a class="tag !h-11" href="#english" lang="en">English</a>
+            <a class="tag !h-11" href={other.href}>{other.label}</a>
+          </nav>
+        </header>
+        <main id="icerik" class="doc p-3 sm:p-6">
+          <div class="card px-5 py-8 sm:px-10 sm:py-10">
+            <slot />
+          </div>
+          <div class="card mt-3 px-5 py-8 sm:mt-6 sm:px-10 sm:py-10" lang="en" id="english">
+            <slot name="en" />
+            <p class="mt-8"><a href="#ust" lang="tr">Türkçe metne dön</a></p>
+          </div>
+        </main>
+      </div>
+      <footer class="px-4 py-6 text-center text-[14px] text-ink">
+        {SITE.name} · <a class="underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .head {
+    background: linear-gradient(155deg, var(--color-night), #0a0d33);
+  }
+  .doc {
+    color: #2a2e3a;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  /* Ay izi: her başlık kesik çizgili yolda bir durak, yolun sonu fosfor. */
+  .doc :global(section) {
+    position: relative;
+    max-width: 68ch;
+    padding: 0 0 28px 26px;
+  }
+  .doc :global(section)::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    bottom: -14px;
+    border-left: 2px dashed var(--color-mist);
+  }
+  .doc :global(section)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--color-electric);
+  }
+  .doc :global(section:last-of-type) {
+    padding-bottom: 0;
+  }
+  .doc :global(section:last-of-type)::before {
+    content: none;
+  }
+  .doc :global(section:last-of-type)::after {
+    background: var(--color-phos);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+  .doc :global(.lang-title) {
+    margin-bottom: 24px;
+    font-size: 32px;
+    color: var(--color-ink);
+  }
+  .doc :global(h2:not(.lang-title)),
+  .doc :global(h3) {
+    font-size: 21px;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .doc :global(p),
+  .doc :global(ul) {
+    margin-top: 0.7em;
+  }
+  .doc :global(ul) {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .doc :global(li + li) {
+    margin-top: 0.35em;
+  }
+  .doc :global(a) {
+    color: var(--color-electric);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
