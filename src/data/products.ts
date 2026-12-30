@@ -3,6 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import lethiringShot from '../assets/lethiring.png';
 import seogeoCard from '../assets/seogeo.png';
+import twinvaShot from '../assets/twinva.webp';
 
 export interface Product {
   id: string;
@@ -20,6 +21,23 @@ export interface Product {
 }
 
 export const PRODUCTS: Product[] = [
+  {
+    id: 'twinva',
+    name: 'Twinva',
+    category: 'Video kurgusu · SaaS',
+    definition:
+      'Ham çekimi, beğenilen bir YouTube kanalının tarzında kurgulayan video kurgu aracı. Tek kamerayla, konuşarak çeken içerik üreticileri için.',
+    summary:
+      'Ham çekimini beğendiğin YouTube kanalının tarzında kurgular. Tek kamerayla, konuşarak çekenler için. Kurguyu tarayıcıda düzeltir, MP4 olarak alırsın.',
+    image: { src: twinvaShot, alt: 'Twinva kurgu ekranı: Kapadokya çekiminde havadaki balon sayısını gösteren yazı, hamleler ve sahne şeridi' },
+    notes: [
+      { t: 'Tarz seçimi', d: 'Beğendiğin kanalı gösterirsin; kurgu o kanalın tarzında gelir.' },
+      { t: 'Tarayıcıda düzeltme', d: 'Sahnelerin sırası, yazılar ve sayılar kurulum gerektirmeden değişir.' },
+      { t: 'Dışa aktarım', d: 'Biten kurgu MP4 olarak iner; yatay ve dikey çekim desteklenir.' },
+    ],
+    status: 'Yayında',
+    url: 'https://twinva.com',
+  },
   {
     id: 'lethiring',
     name: 'Lethiring',

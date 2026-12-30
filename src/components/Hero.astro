@@ -8,6 +8,7 @@ import portre from '../assets/ismail-illustrasyon.png';
 import Icon from './Icon.astro';
 import { PRODUCTS } from '../data/products';
 
+// Öne çıkan ürün kartı: Projeler listesindeki ilk ürün.
 const live = PRODUCTS[0];
 
 // Portrenin çevresinde uçan etiketler (İsmail'in seçimi, 2026-12-11). Sıra = konum sınıfı t1…t5.
@@ -62,7 +63,7 @@ const TAGS = [
         <a href={live.url} target="_blank" rel="noopener" class="stat-front group">
           <span class="flex items-center justify-between text-[13px] text-sub">
             Ürünler
-            <span class="rounded-full bg-phos px-2 py-0.5 text-[11px] font-semibold text-ink">Kullanımda</span>
+            <span class="rounded-full bg-phos px-2 py-0.5 text-[11px] font-semibold text-ink">{live.status === 'Canlı' ? 'Kullanımda' : 'Yeni'}</span>
           </span>
           <span class="mt-1 flex items-end justify-between gap-3">
             <span class="text-[32px] font-medium leading-none tracking-[-0.04em]">{live.name}</span>
