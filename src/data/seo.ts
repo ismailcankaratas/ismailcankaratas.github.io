@@ -60,6 +60,17 @@ export const POST_SEO: Record<string, PostSeo> = {
       'harness-engineering-nedir-claude-code-ve-codex-rehberi',
     ],
   },
+  // Hedef sorgular: "codex mi claude code mu", "claude code vs codex" (yayın 2027-01-01).
+  'codex-mi-claude-code-mu-karari-modele-degil-kanitin-yerine-gore-ver': {
+    title: 'Codex mi, Claude Code mu? İşine Göre Seçim Rehberi (2027)',
+    description:
+      'Codex ve Claude Code nedir, hangisini seçmelisin? Kararı benchmark ile değil, işin bittiğini neyin kanıtladığına bakarak ver. 30 dakikalık deneme içinde.',
+    related: [
+      'harness-engineering-nedir-claude-code-ve-codex-rehberi',
+      'claude-code-ve-codex-ile-uzun-isler-kod-ajanlari-icin-9-tasarim-kalibi',
+      'yapay-zeka-ajani-gonderdim-dediginde-nasil-emin-oluruz',
+    ],
+  },
   'claude-code-ve-codex-ile-uzun-isler-kod-ajanlari-icin-9-tasarim-kalibi': {
     related: ['harness-engineering-nedir-claude-code-ve-codex-rehberi'],
   },
