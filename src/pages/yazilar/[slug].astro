@@ -8,6 +8,7 @@ import Button from '../../components/Button.astro';
 import Footer from '../../components/Footer.astro';
 import { getPost, trDate } from '../../lib/medium';
 import { SITE } from '../../config';
+import { POST_SEO } from '../../data/seo';
 
 const slug = Astro.params.slug ?? '';
 const { post, source, posts } = await getPost(slug);
@@ -17,7 +18,9 @@ const hasBody = Boolean(post.html);
 Astro.response.headers.set('Cache-Control', source === 'live' ? 'public, max-age=300' : 'public, max-age=60');
 
 const canonical = `${SITE.url}/yazilar/${post.slug}/`;
-const description = post.excerpt || post.subtitle || post.title;
+const seo = POST_SEO[post.slug] ?? {};
+const pageTitle = seo.title ?? post.title;
+const description = seo.description || post.excerpt || post.subtitle || post.title;
 const image = post.cover ?? new URL(SITE.ogImage, SITE.url).href;
 const personId = `${SITE.url}/#kisi`;
 const graph = [
@@ -38,12 +41,26 @@ const graph = [
   },
 ];
 
+// İlgili yazılar: önce seo.ts'teki elle seçilenler, sonra gövdede bağlantı verilenler, sonra ortak etiket
+// (az yazıda geçen etiket daha ağır). Puan eşitse ya da hiç yoksa tarih sırası (sonraki yazılar) korunur.
 const idx = posts.findIndex((p) => p.slug === post.slug);
-const others = [...posts.slice(idx + 1), ...posts.slice(0, Math.max(idx, 0))].slice(0, 3);
+const byDate = [...posts.slice(idx + 1), ...posts.slice(0, Math.max(idx, 0))];
+const tagCount = new Map<string, number>();
+for (const p of posts) for (const t of p.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+const score = (o: (typeof posts)[number]) => {
+  const pin = seo.related?.indexOf(o.slug) ?? -1;
+  if (pin >= 0) return 100 - pin;
+  const linked = post.html?.includes(`/yazilar/${o.slug}/`) || o.html?.includes(`/yazilar/${post.slug}/`) ? 5 : 0;
+  const shared = o.tags.filter((t) => post.tags.includes(t)).reduce((n, t) => n + 1 / (tagCount.get(t) ?? 1), 0);
+  return linked + shared;
+};
+const scored = byDate.map((o, i) => ({ o, i, s: score(o) })).sort((a, b) => b.s - a.s || a.i - b.i);
+const others = scored.slice(0, 3).map((x) => x.o);
+const related = (scored[0]?.s ?? 0) > 0;
 ---
 
 <Base
-  title={post.title}
+  title={pageTitle}
   description={description}
   canonical={canonical}
   ogType="article"
@@ -103,7 +120,7 @@ const others = [...posts.slice(idx + 1), ...posts.slice(0, Math.max(idx, 0))].sl
         <nav class="mx-auto mt-14 max-w-[860px]" aria-labelledby="diger-baslik">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <h2 id="diger-baslik" class="text-[28px] sm:text-[34px]">
-              Diğer <span class="mute">yazılar</span>
+              {related ? 'İlgili' : 'Diğer'} <span class="mute">yazılar</span>
             </h2>
             <Button href="/yazilar/" label="Tüm yazılar" size="sm" />
           </div>
