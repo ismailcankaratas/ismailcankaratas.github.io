@@ -27,6 +27,28 @@ export const POST_SEO: Record<string, PostSeo> = {
       'Agent loop, harness ve factory ne demek? Claude Code ve Codex aynı projede çalışırken görevler nasıl bölünür, değişiklikler nasıl doğrulanır?',
     related: ['harness-engineering-nedir-claude-code-ve-codex-rehberi'],
   },
+  // Hedef sorgular: "context engineering nedir / ne demek", "bağlam mühendisliği nedir" (yayın 2027-01-01).
+  'context-engineering-nedir-yapay-zeka-ajaninin-yukunu-tartmak': {
+    title: 'Context Engineering Nedir? Prompt Engineering ile Farkı',
+    description:
+      'Context engineering (bağlam mühendisliği) ne demek, prompt engineering ile farkı ne? Ajanının bağlam bütçesini aynı gün çıkarman için adım adım rehber.',
+    related: [
+      'harness-engineering-nedir-claude-code-ve-codex-rehberi',
+      'agentlarda-tool-fazlaligi-neden-zararli',
+      'buyuk-dil-modelleri-llm-nasil-calisir-tokendan-rag-e',
+    ],
+  },
+  // Hedef sorgular: "agent skills nedir", "skill.md nedir", "agents.md nedir" (yayın 2027-01-01).
+  'agent-skills-nedir-skill-md-agents-md-ve-mcp-arasinda-nasil-secim-yapilir': {
+    title: 'Agent Skills Nedir? SKILL.md, AGENTS.md ve MCP Farkı',
+    description:
+      "Agent Skills nedir, SKILL.md nasıl yazılır? Bir bilgiyi AGENTS.md'ye mi, skill'e mi, MCP'ye mi koyacağını seçtiren basit kural ve tam örnek.",
+    related: [
+      'harness-engineering-nedir-claude-code-ve-codex-rehberi',
+      'context-engineering-nedir-yapay-zeka-ajaninin-yukunu-tartmak',
+      'agentlarda-tool-fazlaligi-neden-zararli',
+    ],
+  },
   'claude-code-ve-codex-ile-uzun-isler-kod-ajanlari-icin-9-tasarim-kalibi': {
     related: ['harness-engineering-nedir-claude-code-ve-codex-rehberi'],
   },
