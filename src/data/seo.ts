@@ -49,6 +49,17 @@ export const POST_SEO: Record<string, PostSeo> = {
       'agentlarda-tool-fazlaligi-neden-zararli',
     ],
   },
+  // Hedef sorgular: "anthropic model 7", "model 8 nedir", "claude model 7" (yayın 2027-01-01).
+  'anthropic-model-7-ve-model-8-nedir-olculen-beyan-edilen-kulaktan-gelen': {
+    title: 'Anthropic Model 7 ve Model 8 Nedir? Ne Kadarı Doğru?',
+    description:
+      "Anthropic Model 7 ve Model 8 nedir, Claude'dan ne kadar güçlü? METR raporu ve Anthropic belgeleriyle ölçüleni, beyanı ve dedikoduyu ayırdım.",
+    related: [
+      'yapay-zeka-ajani-gonderdim-dediginde-nasil-emin-oluruz',
+      'buyuk-dil-modelleri-llm-nasil-calisir-tokendan-rag-e',
+      'harness-engineering-nedir-claude-code-ve-codex-rehberi',
+    ],
+  },
   'claude-code-ve-codex-ile-uzun-isler-kod-ajanlari-icin-9-tasarim-kalibi': {
     related: ['harness-engineering-nedir-claude-code-ve-codex-rehberi'],
   },
